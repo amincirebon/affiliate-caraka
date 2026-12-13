@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Program Affiliate Resmi | Pusdik Satpam Caraka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .dana-gradient { background: linear-gradient(135deg, #118EEA 0%, #0A6EC2 100%); }
+    .navy-gradient { background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%); }
+    .gold-gradient { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#top" onclick="showLanding()" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-lg shrink-0 overflow-hidden border border-amber-400/50">
+          <img
+            src="https://drive.google.com/thumbnail?id=1eKEYShAbQlpqsyFExH8mNPcVRAJoxxYP&sz=w200"
+            alt="Logo Pusdik Caraka"
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-full h-full gold-gradient rounded-lg flex items-center justify-center text-slate-950 font-extrabold">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <span class="font-extrabold tracking-wide text-sm sm:text-lg block leading-tight truncate">PUSDIK CARAKA</span>
+          <span class="text-[10px] sm:text-[11px] text-amber-400 font-semibold tracking-wider uppercase block truncate">Mitra Affiliate Resmi</span>
+        </div>
+      </a>
+
+      <div id="navGuest" class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <a href="#jadwal-section" class="hidden md:inline-block text-sm text-slate-300 hover:text-amber-400 px-3 py-2 transition">Jadwal Diklat</a>
+        <button onclick="openAuthModal('login')" class="text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg border border-slate-700 hover:bg-slate-800 transition">
+          Masuk
+        </button>
+        <button onclick="openAuthModal('register')" class="text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-lg gold-gradient text-slate-950 hover:opacity-95 transition shadow">
+          Daftar
+        </button>
+      </div>
+
+      <div id="navUser" class="hidden flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button onclick="syncFromAppsScript(true)" title="Muat ulang data dari Google Drive" class="text-xs font-semibold px-2.5 sm:px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
+          <i id="syncIcon" class="fa-solid fa-rotate sm:mr-1"></i> <span class="hidden md:inline">Sinkron</span>
+        </button>
+        <span id="navUserBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-amber-400"></span>
+        <button onclick="logout()" class="text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/30 hover:bg-rose-600 hover:text-white transition">
+          <i class="fa-solid fa-right-from-bracket sm:mr-1"></i> <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== LANDING VIEW ==================== -->
+  <main id="landingView">
+    <!-- HERO -->
+    <section class="navy-gradient text-white py-12 sm:py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] sm:text-xs font-bold">
+              <i class="fa-solid fa-award"></i> DIKLAT SATPAM RESMI GADA PRATAMA POLDA JABAR
+            </div>
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+              Ajak Calon Siswa Diklat Gada Pratama, <span class="text-amber-400">Dapatkan Komisi Hingga 200 Ribu</span> / Peserta Lunas!
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl">
+              Bergabunglah menjadi Mitra Affiliate resmi <strong>Pusdik Caraka</strong> dan raih komisi <strong></strong> dari setiap peserta lunas. Masuk menggunakan nomor HP terdaftar setelah akun disetujui admin, lalu cairkan komisi langsung ke akun <strong>DANA</strong> Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm sm:text-base shadow-lg hover:scale-[1.01] transition text-center">
+                <i class="fa-solid fa-user-plus mr-2"></i> Daftar Affiliate Sekarang
+              </button>
+              <button onclick="openAuthModal('login')" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition text-center">
+                <i class="fa-solid fa-phone mr-2"></i> Masuk Member
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 sm:space-y-5">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                  <p class="text-[11px] sm:text-xs text-slate-400 uppercase font-semibold">Komisi Mitra</p>
+                  <p class="text-xl sm:text-2xl font-extrabold text-amber-400">Hingga Rp 200.000</p>
+                </div>
+                <div class="dana-gradient px-3.5 py-2 rounded-xl text-white font-extrabold text-xs sm:text-sm shadow shrink-0">
+                  <i class="fa-solid fa-wallet mr-1.5"></i> Cair ke DANA
+                </div>
+              </div>
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Komisi Transparan:</strong> Dapatkan komisi 5% dari biaya diklat setiap calon siswa yang melunasi pembayaran.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Notifikasi Otomatis:</strong> Begitu disetujui admin, notifikasi dikirim otomatis ke WA dan Email terdaftar.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
+                  <span><strong>Pencairan Mudah:</strong> Request payout langsung ke nomor DANA aktif minimal Rp 150.000.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JADWAL PELATIHAN PUBLIK -->
+    <section id="jadwal-section" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Informasi Diklat</span>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1">Jadwal Pelatihan Satpam Terdekat</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">Daftar sebagai mitra affiliate untuk mendapatkan tautan promosi jadwal diklat terbaru.</p>
+        </div>
+        <button onclick="openAuthModal('register')" class="self-start sm:self-auto text-xs sm:text-sm font-bold text-sky-700 hover:text-sky-800">
+          Daftar Affiliate Sekarang <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+
+      <div id="publicScheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MEMBER AREA VIEW ==================== -->
+  <section id="memberView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+    <!-- Header Member -->
+    <div class="navy-gradient rounded-2xl p-5 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 shadow-lg">
+      <div class="min-w-0 space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Member Area Affiliate</span>
+        <h1 class="text-xl sm:text-3xl font-extrabold break-words">Selamat Datang, <span id="memberNameDisplay">Mitra</span>!</h1>
+        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+          Kode Affiliate: <span id="memberCodeBadge" class="font-mono font-bold text-amber-300 bg-slate-900/80 px-2 py-0.5 rounded"></span>
+          <span class="block sm:inline sm:ml-1">• Komisi 5% / Peserta Lunas</span>
+        </p>
+      </div>
+      <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5 sm:p-4 w-full lg:w-auto lg:min-w-[430px] space-y-3">
+        <div>
+          <label class="block text-xs text-slate-400 font-semibold mb-1">Link Affiliate 1 (Lunas Gada Pratama):</label>
+          <div class="flex items-center gap-2">
+            <input id="affiliateLinkInput" type="text" readonly class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none" />
+            <button onclick="copyAffiliateLink('affiliateLinkInput')" class="px-3 py-2 rounded-lg gold-gradient text-slate-950 font-bold text-xs shrink-0 hover:opacity-90">
+              <i class="fa-regular fa-copy"></i> Salin
+            </button>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <button onclick="shareAffiliateWA('affiliateLinkInput')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition text-center">
+              <i class="fa-brands fa-whatsapp mr-1"></i> Share WA Link 1
+            </button>
+            <a id="memberDirectFormLink" href="https://carakasaktiutama.orderonline.id/gada-pratama-2" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition text-center">
+              Buka <i class="fa-solid fa-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-2.5">
+          <label class="block text-xs text-slate-400 font-semibold mb-1">Link Affiliate 2 (DP Gada Pratama):</label>
+          <div class="flex items-center gap-2">
+            <input id="affiliateLinkInput2" type="text" readonly class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none" />
+            <button onclick="copyAffiliateLink('affiliateLinkInput2')" class="px-3 py-2 rounded-lg gold-gradient text-slate-950 font-bold text-xs shrink-0 hover:opacity-90">
+              <i class="fa-regular fa-copy"></i> Salin
+            </button>
+          </div>
+          <div class="flex items-center gap-2 mt-1.5">
+            <button onclick="shareAffiliateWA('affiliateLinkInput2')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition text-center">
+              <i class="fa-brands fa-whatsapp mr-1"></i> Share WA Link 2
+            </button>
+            <a id="memberDirectFormLink2" href="https://carakasaktiutama.orderonline.id/diklat-satpam-gada-ptratama" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition text-center">
+              Buka <i class="fa-solid fa-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistik Member -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Total Calon Peserta</p>
+        <p id="statTotalLeads" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Terdaftar via kode Anda</p>
+      </div>
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Peserta Lunas Diklat</p>
+        <p id="statVerifiedLeads" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+        <p class="text-[10px] sm:text-[11px] text-emerald-600 mt-1">Komisi 5% / transaksi lunas</p>
+      </div>
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-[11px] sm:text-xs font-semibold text-slate-500">Total Fee Ditarik</p>
+        <p id="statWithdrawn" class="text-lg sm:text-2xl font-extrabold text-slate-700 mt-1">Rp 0</p>
+        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1">Transfer ke DANA</p>
+      </div>
+      <div class="dana-gradient p-4 sm:p-5 rounded-2xl text-white shadow-md">
+        <p class="text-[11px] sm:text-xs font-semibold text-sky-100">Saldo Fee Siap Cair</p>
+        <p id="statAvailableBalance" class="text-lg sm:text-2xl font-extrabold mt-1">Rp 0</p>
+        <p class="text-[10px] sm:text-[11px] text-sky-100 mt-1">Min. pencairan Rp 150.000</p>
+      </div>
+    </div>
+
+    <!-- Jadwal Aktif untuk Promosi Member -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div class="mb-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900"><i class="fa-solid fa-calendar-days text-amber-500 mr-2"></i>Jadwal Pelatihan Aktif untuk Promosi</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Salin materi promosi jadwal di bawah ini yang sudah dilengkapi tautan affiliate Anda.</p>
+      </div>
+      <div id="memberScheduleList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+    </div>
+
+    <!-- Grid: Klaim Peserta & Tarik Fee DANA -->
+    <div class="grid lg:grid-cols-12 gap-5 sm:gap-6">
+      <!-- Form Klaim Calon Peserta -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
+          <i class="fa-solid fa-user-plus text-amber-500 mr-2"></i>Klaim Data Calon Peserta
+        </h3>
+        <p class="text-xs text-slate-500 mb-4">Input calon siswa yang sudah Anda arahkan mendaftar melalui link affiliate Anda agar terdata di admin (Komisi 5% dari nilai pembayaran diklat).</p>
+
+        <form id="claimLeadForm" onsubmit="submitLeadClaim(event)" class="space-y-3.5 sm:space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Calon Peserta</label>
+              <input type="text" id="leadName" required placeholder="Nama lengkap calon siswa" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Peserta</label>
+              <input type="tel" id="leadPhone" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Gelombang Pelatihan</label>
+              <select id="leadScheduleSelect" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Biaya Diklat Peserta (Rp)</label>
+              <input type="number" id="leadTuitionFee" required min="100000" step="50000" value="4000000" placeholder="Contoh: 4000000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl navy-gradient text-white font-bold text-sm hover:opacity-95 transition shadow">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Daftarkan Klaim Peserta (Komisi 5%)
+          </button>
+        </form>
+      </div>
+
+      <!-- Form Pencairan ke DANA -->
+      <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+            <i class="fa-solid fa-wallet text-[#118EEA] mr-2"></i>Tarik Komisi ke DANA
+          </h3>
+          <span class="dana-gradient text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md shrink-0">DANA E-Wallet</span>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">Permintaan pencairan akan diproses Admin Pusdik Caraka ke akun DANA Anda (Biaya Admin Rp 0).</p>
+
+        <form id="payoutForm" onsubmit="submitPayoutRequest(event)" class="space-y-3.5 sm:space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP Akun DANA</label>
+              <input type="tel" id="danaNumber" required placeholder="08xxxxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-[#118EEA] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Akun DANA</label>
+              <input type="text" id="danaAccountName" required placeholder="Sesuai profil DANA" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm focus:ring-2 focus:ring-[#118EEA] focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-bold text-slate-700">Nominal Penarikan (Rp)</label>
+              <button type="button" onclick="fillMaxWithdraw()" class="text-xs font-bold text-[#118EEA] hover:underline">Tarik Semua Saldo</button>
+            </div>
+            <input type="number" id="withdrawAmount" min="150000" step="1000" required placeholder="Minimal 150000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-bold focus:ring-2 focus:ring-[#118EEA] focus:outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl dana-gradient text-white font-extrabold text-sm hover:opacity-95 transition shadow">
+            <i class="fa-solid fa-money-bill-transfer mr-1.5"></i> Ajukan Pencairan Fee ke DANA
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Riwayat Peserta & Riwayat Pencairan Member -->
+    <div class="grid lg:grid-cols-12 gap-5 sm:gap-6">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-4">Daftar Calon Peserta Anda</h3>
+        <table class="w-full min-w-[460px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+              <th class="pb-3">Nama Peserta</th>
+              <th class="pb-3">Gelombang</th>
+              <th class="pb-3">Status</th>
+              <th class="pb-3 text-right">Komisi (5%)</th>
+            </tr>
+          </thead>
+          <tbody id="memberLeadsTable" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+        <h3 class="text-base font-extrabold text-slate-900 mb-4">Riwayat Pencairan DANA</h3>
+        <table class="w-full min-w-[340px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+              <th class="pb-3">Tujuan DANA</th>
+              <th class="pb-3">Nominal</th>
+              <th class="pb-3 text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="memberPayoutsTable" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+    <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
+      <div class="space-y-2.5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Panel Administrator</span>
+        <h1 class="text-xl sm:text-3xl font-extrabold">Dashboard Admin Pusdik Caraka</h1>
+        <p class="text-slate-400 text-xs sm:text-sm">Setujui pendaftaran mitra, verifikasi peserta, & proses payout DANA.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <div class="bg-slate-800 border border-slate-700 px-3 sm:px-4 py-2.5 rounded-xl text-center">
+          <p class="text-[10px] sm:text-[11px] text-slate-400">Mitra Pending</p>
+          <p id="adminStatPendingMembers" class="text-lg sm:text-xl font-extrabold text-sky-400">0</p>
+        </div>
+        <div class="bg-slate-800 border border-slate-700 px-3 sm:px-4 py-2.5 rounded-xl text-center">
+          <p class="text-[10px] sm:text-[11px] text-slate-400">Peserta Lunas</p>
+          <p id="adminStatVerified" class="text-lg sm:text-xl font-extrabold text-emerald-400">0</p>
+        </div>
+        <div class="bg-slate-800 border border-slate-700 px-3 sm:px-4 py-2.5 rounded-xl text-center">
+          <p class="text-[10px] sm:text-[11px] text-slate-400">Pending DANA</p>
+          <p id="adminStatPendingPayout" class="text-lg sm:text-xl font-extrabold text-amber-400">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Tabs (Mobile Scrollable) -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 pb-3">
+      <button onclick="switchAdminTab('members')" id="tabBtn-members" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white">
+        <i class="fa-solid fa-users mr-1.5"></i> Persetujuan & Data Mitra
+      </button>
+      <button onclick="switchAdminTab('leads')" id="tabBtn-leads" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200">
+        <i class="fa-solid fa-user-check mr-1.5"></i> Verifikasi Peserta
+      </button>
+      <button onclick="switchAdminTab('payouts')" id="tabBtn-payouts" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200">
+        <i class="fa-solid fa-wallet mr-1.5"></i> Pencairan DANA
+      </button>
+      <button onclick="switchAdminTab('schedules')" id="tabBtn-schedules" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200">
+        <i class="fa-solid fa-calendar-plus mr-1.5"></i> Kelola Jadwal
+      </button>
+    </div>
+
+    <!-- Tab 1: Persetujuan & Data Mitra -->
+    <div id="adminTab-members" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Persetujuan Pendaftaran & Data Akun Mitra</h2>
+          <p class="text-xs text-slate-500">Menyetujui mitra akan memicu notifikasi otomatis ke WhatsApp (via Webhook API) dan Email terdaftar.</p>
+        </div>
+        <button onclick="downloadAdminExcelReport('members')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+          <i class="fa-solid fa-file-excel"></i> Export Excel Mitra
+        </button>
+      </div>
+      <table class="w-full min-w-[700px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+            <th class="pb-3">Nama & Kontak Mitra</th>
+            <th class="pb-3">Kode Referral</th>
+            <th class="pb-3">PIN / Kata Sandi</th>
+            <th class="pb-3">Status Akun</th>
+            <th class="pb-3">Saldo Aktif</th>
+            <th class="pb-3 text-right">Persetujuan</th>
+          </tr>
+        </thead>
+        <tbody id="adminMembersTable" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 2: Verifikasi Peserta -->
+    <div id="adminTab-leads" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Verifikasi Pembayaran Calon Peserta Diklat (Komisi 5%)</h2>
+        <button onclick="downloadAdminExcelReport('leads')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+          <i class="fa-solid fa-file-excel"></i> Export Excel Peserta
+        </button>
+      </div>
+      <table class="w-full min-w-[680px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+            <th class="pb-3">Calon Peserta</th>
+            <th class="pb-3">Gelombang</th>
+            <th class="pb-3">Mitra Pengajak</th>
+            <th class="pb-3">Komisi (5%)</th>
+            <th class="pb-3">Status</th>
+            <th class="pb-3 text-right">Aksi Admin</th>
+          </tr>
+        </thead>
+        <tbody id="adminLeadsTable" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 3: Kelola Pencairan DANA -->
+    <div id="adminTab-payouts" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Permintaan Pencairan Fee ke DANA</h2>
+        <button onclick="downloadAdminExcelReport('payouts')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+          <i class="fa-solid fa-file-excel"></i> Export Excel Pencairan DANA
+        </button>
+      </div>
+      <table class="w-full min-w-[600px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+            <th class="pb-3">Mitra</th>
+            <th class="pb-3">Akun DANA Tujuan</th>
+            <th class="pb-3">Nominal</th>
+            <th class="pb-3">Status</th>
+            <th class="pb-3 text-right">Aksi Admin</th>
+          </tr>
+        </thead>
+        <tbody id="adminPayoutsTable" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+
+    <!-- Tab 4: Kelola Jadwal Pelatihan -->
+    <div id="adminTab-schedules" class="hidden grid lg:grid-cols-12 gap-5 sm:gap-6">
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm h-fit">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Tambah Jadwal Pelatihan Baru</h2>
+        <p class="text-xs text-slate-500 mb-4">Jadwal yang ditambahkan langsung tampil di Landing Page dan Member Area.</p>
+        <form onsubmit="addSchedule(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Program & Gelombang</label>
+            <input type="text" id="schedTitle" required placeholder="Contoh: Diklat Gada Pratama Gelombang I" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pelaksanaan</label>
+            <input type="text" id="schedDate" required placeholder="Contoh: 15 - 30 Januari 2027" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Pusdik</label>
+              <input type="text" id="schedLocation" required placeholder="Pusdik Caraka Utama" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kuota Siswa</label>
+              <input type="number" id="schedQuota" required value="50" min="1" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status Pendaftaran</label>
+            <select id="schedStatus" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm bg-white">
+              <option value="Buka Pendaftaran">Buka Pendaftaran</option>
+              <option value="Hampir Penuh">Hampir Penuh</option>
+              <option value="Ditutup">Ditutup</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow">
+            <i class="fa-solid fa-plus mr-1"></i> Simpan Jadwal Pelatihan
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Jadwal Pelatihan Aktif</h2>
+          <button onclick="downloadAdminExcelReport('schedules')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+            <i class="fa-solid fa-file-excel"></i> Export Excel Jadwal
+          </button>
+        </div>
+        <table class="w-full min-w-[480px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+              <th class="pb-3">Program & Tanggal</th>
+              <th class="pb-3">Kuota</th>
+              <th class="pb-3">Status</th>
+              <th class="pb-3 text-right">Hapus</th>
+            </tr>
+          </thead>
+          <tbody id="adminSchedulesTable" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AUTH MODAL (LOGIN NO. HP / REGISTER / LUPA PIN) ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="authTabsHeader" class="flex gap-2 p-1 bg-slate-100 rounded-xl mb-5 mt-2 sm:mt-0">
+        <button id="authSwitchLogin" onclick="switchAuthMode('login')" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm">Masuk Akun</button>
+        <button id="authSwitchRegister" onclick="switchAuthMode('register')" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600">Daftar Affiliate</button>
+      </div>
+
+      <!-- Form Login (Nomor HP Terdaftar) -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP Terdaftar</label>
+          <input type="tel" id="loginPhone" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">PIN / Kata Sandi</label>
+            <button type="button" onclick="switchAuthMode('forgot')" class="text-xs font-bold text-sky-700 hover:underline">
+              Lupa PIN / Sandi?
+            </button>
+          </div>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl navy-gradient text-white font-bold text-sm shadow">
+          Masuk dengan Nomor HP
+        </button>
+      </form>
+
+      <!-- Form Register -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Mitra</label>
+          <input type="text" id="regName" required placeholder="Nama lengkap Anda" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP Aktif (Untuk Login & WA)</label>
+          <input type="tel" id="regPhone" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Aktif (Untuk Notifikasi)</label>
+          <input type="email" id="regEmail" required placeholder="nama@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Buat PIN / Kata Sandi</label>
+          <input type="password" id="regPassword" required minlength="4" placeholder="Minimal 4 karakter / angka PIN" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow">
+          Ajukan Pendaftaran Affiliate
+        </button>
+      </form>
+
+      <!-- Form Lupa PIN / Reset Sandi -->
+      <form id="forgotPinForm" onsubmit="handleResetPin(event)" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3 pr-8">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Pulihkan / Reset PIN</h3>
+            <p class="text-xs text-slate-500">Verifikasi Nomor HP dan Email terdaftar.</p>
+          </div>
+          <button type="button" onclick="switchAuthMode('login')" class="text-xs font-bold text-slate-600 hover:text-slate-900 shrink-0">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP Terdaftar</label>
+          <input type="tel" id="forgotPhone" required placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Email Akun Terdaftar (Verifikasi)</label>
+          <input type="email" id="forgotEmail" required placeholder="nama@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">PIN / Kata Sandi Baru</label>
+          <input type="text" id="newPinValue" required minlength="4" placeholder="Masukkan PIN / sandi baru" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm font-mono" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl dana-gradient text-white font-bold text-sm shadow">
+          Simpan PIN / Sandi Baru
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 bg-slate-900 text-white px-4 sm:px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+    <span id="toastMessage">Berhasil!</span>
+  </div>
+
+  <script>
+    const COMMISSION_RATE = 0.05; // 5% komisi
+    const DEFAULT_TUITION_FEE = 4000000; // Estimasi biaya diklat default (5% = Rp 200.000)
+    const MIN_WITHDRAW_AMOUNT = 150000;
+    const BASE_REGISTRATION_URL = 'https://carakasaktiutama.orderonline.id/gada-pratama-2';
+    const SECOND_REGISTRATION_URL = 'https://carakasaktiutama.orderonline.id/diklat-satpam-gada-ptratama';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwy885NJBcSDb4bpLjKNx9IN9jZAmmZVJrKxqhTMtVBgwVhUqFCKVzRbGSjVUs0FG7K/exec';
+    const DRIVE_FOLDER_ID = '1L42g-k3rR40JxHS0kzSGAAlUt-hf0DwN';
+    const WA_API_KEY = 'MNQTLVH0XIUM318C';
+    const STORAGE_KEY = 'pusdik_caraka_affiliate_db_v4';
+
+    const DEFAULT_ADMIN_USER = {
+      id: 'u-admin-caraka',
+      name: 'Admin Pusdik Caraka',
+      email: 'caraksaktiutama@gmail.com',
+      phone: '085248399537',
+      password: 'CarakaAdmin2026',
+      role: 'admin',
+      status: 'approved',
+      code: 'CRK-ADMIN'
+    };
+
+    function getLeadCommission(lead) {
+      if (!lead) return 0;
+      if (typeof lead.commissionAmount === 'number' && !isNaN(lead.commissionAmount) && lead.commissionAmount > 0) {
+        return Math.round(lead.commissionAmount);
+      }
+      const baseFee = Number(lead.tuitionFee || lead.orderAmount || DEFAULT_TUITION_FEE);
+      return Math.round(baseFee * COMMISSION_RATE);
+    }
+
+    function normalizePhone(phone) {
+      let cleaned = String(phone || '').replace(/[^\d+]/g, '');
+      if (cleaned.startsWith('+')) cleaned = cleaned.slice(1);
+      if (cleaned.startsWith('62')) return '0' + cleaned.slice(2);
+      return cleaned;
+    }
+
+    function ensureDefaultAdmin(users) {
+      const list = Array.isArray(users) ? [...users] : [];
+      const hasAdmin = list.some(
+        u =>
+          u.role === 'admin' &&
+          (normalizePhone(u.phone) === normalizePhone(DEFAULT_ADMIN_USER.phone) ||
+            String(u.email || '').toLowerCase() === DEFAULT_ADMIN_USER.email.toLowerCase())
+      );
+      if (!hasAdmin) {
+        list.unshift({ ...DEFAULT_ADMIN_USER });
+      }
+      return list;
+    }
+
+    function getEmptyDB() {
+      return {
+        users: [{ ...DEFAULT_ADMIN_USER }],
+        schedules: [],
+        leads: [],
+        payouts: []
+      };
+    }
+
+    function normalizeDB(rawDB) {
+      const base = getEmptyDB();
+      if (!rawDB || typeof rawDB !== 'object') return base;
+      return {
+        users: ensureDefaultAdmin(rawDB.users),
+        schedules: Array.isArray(rawDB.schedules) ? rawDB.schedules : base.schedules,
+        leads: Array.isArray(rawDB.leads) ? rawDB.leads : base.leads,
+        payouts: Array.isArray(rawDB.payouts) ? rawDB.payouts : base.payouts
+      };
+    }
+
+    function getDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          return normalizeDB(JSON.parse(raw));
+        } catch (e) {
+          // fallback ke kosong
+        }
+      }
+      const initialDB = getEmptyDB();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialDB));
+      return initialDB;
+    }
+
+    function saveDB(db) {
+      const normalized = normalizeDB(db);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      pushDBToAppsScript(normalized);
+    }
+
+    async function pushDBToAppsScript(db) {
+      if (!APPS_SCRIPT_URL) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'saveDB',
+            apiKey: WA_API_KEY,
+            folderId: DRIVE_FOLDER_ID,
+            db
+          })
+        });
+      } catch (err) {
+        console.warn('Gagal mengirim perubahan ke Google Apps Script:', err);
+      }
+    }
+
+    async function triggerServerMemberApproval(member) {
+      if (!APPS_SCRIPT_URL || !member) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'approveMember',
+            apiKey: WA_API_KEY,
+            folderId: DRIVE_FOLDER_ID,
+            member
+          })
+        });
+      } catch (err) {
+        console.warn('Gagal memicu notifikasi webhook WA & Email:', err);
+      }
+    }
+
+    async function syncFromAppsScript(notify = false) {
+      if (!APPS_SCRIPT_URL) return;
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        const urlWithFolder = `${APPS_SCRIPT_URL}?folderId=${encodeURIComponent(DRIVE_FOLDER_ID)}`;
+        const res = await fetch(urlWithFolder, { cache: 'no-store' });
+        const payload = await res.json();
+        const remoteDB = payload && payload.db ? payload.db : payload;
+        if (remoteDB && typeof remoteDB === 'object' && ('users' in remoteDB || 'schedules' in remoteDB || 'leads' in remoteDB || 'payouts' in remoteDB)) {
+          const merged = normalizeDB(remoteDB);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+
+          const sessionRaw = localStorage.getItem('pusdik_current_user');
+          if (sessionRaw) {
+            const sessionUser = JSON.parse(sessionRaw);
+            const updatedUser = merged.users.find(
+              u => u.id === sessionUser.id || normalizePhone(u.phone) === normalizePhone(sessionUser.phone)
+            );
+            if (updatedUser) {
+              localStorage.setItem('pusdik_current_user', JSON.stringify(updatedUser));
+            }
+          }
+
+          renderApp();
+          if (notify) showToast('Data berhasil disinkronkan dari Google Drive!');
+        } else if (notify) {
+          showToast('Terhubung ke Apps Script.');
+        }
+      } catch (err) {
+        console.warn('Sinkronisasi Apps Script gagal:', err);
+        if (notify) alert('Gagal mengambil data dari Google Apps Script. Periksa izin akses Web App (Anyone).');
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    // ==================== EXPORT LAPORAN EXCEL (.XLSX) ====================
+    function autoFitColumns(ws, rows) {
+      if (!rows || !rows.length) return;
+      const keys = Object.keys(rows[0]);
+      ws['!cols'] = keys.map(key => {
+        const maxLen = Math.max(
+          key.length,
+          ...rows.map(r => String(r[key] !== null && r[key] !== undefined ? r[key] : '').length)
+        );
+        return { wch: Math.min(maxLen + 4, 42) };
+      });
+    }
+
+    function downloadAdminExcelReport(type = 'all') {
+      if (typeof XLSX === 'undefined') {
+        alert('Library Excel belum siap. Pastikan koneksi internet aktif lalu muat ulang halaman.');
+        return;
+      }
+
+      const db = getDB();
+      const wb = XLSX.utils.book_new();
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      // Sheet 1: Data Mitra Affiliate
+      if (type === 'all' || type === 'members') {
+        const members = db.users.filter(u => u.role === 'member');
+        const memberRows = members.length ? members.map((m, idx) => {
+          const fin = getMemberFinancials(db, m.id);
+          return {
+            'No': idx + 1,
+            'Nama Mitra': m.name,
+            'No. HP / WA': m.phone || '-',
+            'Email': m.email || '-',
+            'Kode Referral': m.code,
+            'Status Akun': m.status === 'approved' ? 'Disetujui' : m.status === 'rejected' ? 'Ditolak' : 'Menunggu ACC',
+            'Total Calon Peserta': fin.totalLeads,
+            'Peserta Lunas': fin.verifiedCount,
+            'Total Komisi 5% (Rp)': fin.totalEarned,
+            'Sudah Ditarik (Rp)': fin.totalPaidOnly,
+            'Saldo Aktif (Rp)': fin.availableBalance
+          };
+        }) : [{ 'Keterangan': 'Belum ada data mitra affiliate' }];
+
+        const wsMembers = XLSX.utils.json_to_sheet(memberRows);
+        autoFitColumns(wsMembers, memberRows);
+        XLSX.utils.book_append_sheet(wb, wsMembers, 'Data Mitra');
+      }
+
+      // Sheet 2: Data Calon Peserta Diklat
+      if (type === 'all' || type === 'leads') {
+        const leadRows = db.leads.length ? db.leads.map((l, idx) => ({
+          'No': idx + 1,
+          'Tanggal Input': l.createdAt || '-',
+          'Nama Calon Peserta': l.leadName,
+          'No. WhatsApp Peserta': l.leadPhone,
+          'Gelombang Pelatihan': l.scheduleTitle,
+          'Biaya Diklat (Rp)': Number(l.tuitionFee || l.orderAmount || DEFAULT_TUITION_FEE),
+          'Nama Mitra Pengajak': l.memberName,
+          'Kode Referral': l.memberCode,
+          'Status Pembayaran': l.status === 'verified' ? 'Lunas' : 'Belum Lunas',
+          'Komisi Mitra 5% (Rp)': l.status === 'verified' ? getLeadCommission(l) : 0
+        })) : [{ 'Keterangan': 'Belum ada data calon peserta' }];
+
+        const wsLeads = XLSX.utils.json_to_sheet(leadRows);
+        autoFitColumns(wsLeads, leadRows);
+        XLSX.utils.book_append_sheet(wb, wsLeads, 'Calon Peserta');
+      }
+
+      // Sheet 3: Pencairan Fee DANA
+      if (type === 'all' || type === 'payouts') {
+        const payoutRows = db.payouts.length ? db.payouts.map((p, idx) => ({
+          'No': idx + 1,
+          'Tanggal Pengajuan': p.createdAt || '-',
+          'Nama Mitra': p.memberName,
+          'No. HP DANA': p.danaNumber,
+          'Nama Pemilik DANA': p.danaName,
+          'Nominal Penarikan (Rp)': Number(p.amount || 0),
+          'Status Pencairan': p.status === 'paid' ? 'Sudah Ditransfer' : 'Menunggu Transfer'
+        })) : [{ 'Keterangan': 'Belum ada data pencairan DANA' }];
+
+        const wsPayouts = XLSX.utils.json_to_sheet(payoutRows);
+        autoFitColumns(wsPayouts, payoutRows);
+        XLSX.utils.book_append_sheet(wb, wsPayouts, 'Pencairan DANA');
+      }
+
+      // Sheet 4: Jadwal Pelatihan
+      if (type === 'all' || type === 'schedules') {
+        const scheduleRows = db.schedules.length ? db.schedules.map((s, idx) => ({
+          'No': idx + 1,
+          'Program & Gelombang': s.title,
+          'Tanggal Pelaksanaan': s.date,
+          'Lokasi Pusdik': s.location,
+          'Kuota Siswa': Number(s.quota || 0),
+          'Status Pendaftaran': s.status
+        })) : [{ 'Keterangan': 'Belum ada jadwal pelatihan' }];
+
+        const wsSchedules = XLSX.utils.json_to_sheet(scheduleRows);
+        autoFitColumns(wsSchedules, scheduleRows);
+        XLSX.utils.book_append_sheet(wb, wsSchedules, 'Jadwal Diklat');
+      }
+
+      const fileNameMap = {
+        all: `Laporan_Lengkap_Affiliate_Caraka_${dateStr}.xlsx`,
+        members: `Laporan_Data_Mitra_Caraka_${dateStr}.xlsx`,
+        leads: `Laporan_Calon_Peserta_Caraka_${dateStr}.xlsx`,
+        payouts: `Laporan_Pencairan_DANA_Caraka_${dateStr}.xlsx`,
+        schedules: `Laporan_Jadwal_Diklat_Caraka_${dateStr}.xlsx`
+      };
+
+      XLSX.writeFile(wb, fileNameMap[type] || fileNameMap.all);
+      showToast('File laporan Excel (.xlsx) berhasil diunduh!');
+    }
+
+    function downloadMemberExcelReport() {
+      if (typeof XLSX === 'undefined') {
+        alert('Library Excel belum siap. Pastikan koneksi internet aktif lalu muat ulang halaman.');
+        return;
+      }
+
+      const userRaw = localStorage.getItem('pusdik_current_user');
+      if (!userRaw) return;
+      const user = JSON.parse(userRaw);
+      const db = getDB();
+      const fin = getMemberFinancials(db, user.id);
+      const wb = XLSX.utils.book_new();
+      const dateStr = new Date().toISOString().slice(0, 10);
+
+      // Sheet 1: Ringkasan Akun Mitra
+      const summaryRows = [{
+        'Nama Mitra': user.name,
+        'No. HP Terdaftar': user.phone || '-',
+        'Email': user.email || '-',
+        'Kode Referral': user.code,
+        'Link Affiliate 1': `${BASE_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`,
+        'Link Affiliate 2': `${SECOND_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`,
+        'Total Calon Peserta': fin.totalLeads,
+        'Peserta Lunas': fin.verifiedCount,
+        'Total Komisi 5% Didapat (Rp)': fin.totalEarned,
+        'Total Fee Ditarik (Rp)': fin.totalPaidOnly,
+        'Saldo Siap Cair (Rp)': fin.availableBalance
+      }];
+      const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
+      autoFitColumns(wsSummary, summaryRows);
+      XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Komisi');
+
+      // Sheet 2: Daftar Calon Peserta Mitra
+      const myLeads = db.leads.filter(l => l.memberId === user.id);
+      const leadRows = myLeads.length ? myLeads.map((l, idx) => ({
+        'No': idx + 1,
+        'Tanggal Klaim': l.createdAt || '-',
+        'Nama Calon Peserta': l.leadName,
+        'No. WhatsApp': l.leadPhone,
+        'Gelombang Pelatihan': l.scheduleTitle,
+        'Biaya Diklat (Rp)': Number(l.tuitionFee || l.orderAmount || DEFAULT_TUITION_FEE),
+        'Status': l.status === 'verified' ? 'Lunas' : 'Menunggu Verifikasi',
+        'Komisi 5% (Rp)': l.status === 'verified' ? getLeadCommission(l) : 0
+      })) : [{ 'Keterangan': 'Belum ada data calon peserta' }];
+      const wsLeads = XLSX.utils.json_to_sheet(leadRows);
+      autoFitColumns(wsLeads, leadRows);
+      XLSX.utils.book_append_sheet(wb, wsLeads, 'Daftar Peserta');
+
+      // Sheet 3: Riwayat Pencairan DANA
+      const myPayouts = db.payouts.filter(p => p.memberId === user.id);
+      const payoutRows = myPayouts.length ? myPayouts.map((p, idx) => ({
+        'No': idx + 1,
+        'Tanggal Pengajuan': p.createdAt || '-',
+        'Nomor Akun DANA': p.danaNumber,
+        'Atas Nama DANA': p.danaName,
+        'Nominal (Rp)': Number(p.amount || 0),
+        'Status': p.status === 'paid' ? 'Terkirim DANA' : 'Diproses Admin'
+      })) : [{ 'Keterangan': 'Belum ada riwayat pencairan DANA' }];
+      const wsPayouts = XLSX.utils.json_to_sheet(payoutRows);
+      autoFitColumns(wsPayouts, payoutRows);
+      XLSX.utils.book_append_sheet(wb, wsPayouts, 'Riwayat DANA');
+
+      const safeCode = String(user.code || 'MITRA').replace(/[^a-zA-Z0-9_-]/g, '_');
+      XLSX.writeFile(wb, `Laporan_Affiliate_${safeCode}_${dateStr}.xlsx`);
+      showToast('Laporan Excel pribadi Anda berhasil diunduh!');
+    }
+
+    function openAuthModal(mode = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthMode(mode);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthMode(mode) {
+      const isForgot = mode === 'forgot';
+      const isLogin = mode === 'login';
+
+      document.getElementById('authTabsHeader').classList.toggle('hidden', isForgot);
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('forgotPinForm').classList.toggle('hidden', !isForgot);
+
+      if (!isForgot) {
+        document.getElementById('authSwitchLogin').className = isLogin
+          ? 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm'
+          : 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600';
+        document.getElementById('authSwitchRegister').className = !isLogin
+          ? 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm'
+          : 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const rawIdentifier = document.getElementById('loginPhone').value.trim();
+      const password = String(document.getElementById('loginPassword').value).trim();
+      const normInputPhone = normalizePhone(rawIdentifier);
+      const lowerInput = rawIdentifier.toLowerCase();
+
+      const db = getDB();
+      const user = db.users.find(u => {
+        const passMatch = String(u.password).trim() === password;
+        if (!passMatch) return false;
+        const phoneMatch = normInputPhone && normalizePhone(u.phone) === normInputPhone;
+        const adminEmailMatch = u.role === 'admin' && String(u.email || '').toLowerCase() === lowerInput;
+        return phoneMatch || adminEmailMatch;
+      });
+
+      if (!user) {
+        alert('Nomor HP atau PIN/kata sandi salah!');
+        return;
+      }
+
+      if (user.role === 'member' && user.status !== 'approved') {
+        alert(
+          user.status === 'rejected'
+            ? 'Maaf, pendaftaran akun mitra Anda ditolak oleh Admin.'
+            : 'Akun mitra Anda masih menunggu persetujuan Admin Pusdik Caraka.'
+        );
+        return;
+      }
+
+      localStorage.setItem('pusdik_current_user', JSON.stringify(user));
+      closeAuthModal();
+      renderApp();
+      showToast(`Selamat datang, ${user.name}!`);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value.trim();
+      const normPhone = normalizePhone(phone);
+      const db = getDB();
+
+      if (db.users.some(u => normalizePhone(u.phone) === normPhone)) {
+        alert('Nomor HP sudah terdaftar. Silakan masuk atau gunakan Lupa PIN.');
+        return;
+      }
+
+      const codePrefix = name.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4) || 'MITR';
+      const randomNum = Math.floor(10 + Math.random() * 89);
+      const newUser = {
+        id: 'u-' + Date.now(),
+        name,
+        email,
+        phone: normPhone,
+        password,
+        role: 'member',
+        status: 'pending',
+        code: `CRK-${codePrefix}${randomNum}`
+      };
+
+      db.users.push(newUser);
+      saveDB(db);
+      e.target.reset();
+      closeAuthModal();
+      renderApp();
+      alert('Pendaftaran mitra berhasil dikirim! Balasan otomatis akan dikirim ke WhatsApp Anda, dan setelah disetujui Admin, notifikasi aktif akan dikirim ke WA & Email.');
+    }
+
+    function handleResetPin(e) {
+      e.preventDefault();
+      const phone = normalizePhone(document.getElementById('forgotPhone').value.trim());
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      const newPin = document.getElementById('newPinValue').value.trim();
+
+      const db = getDB();
+      const user = db.users.find(
+        u => normalizePhone(u.phone) === phone && String(u.email || '').toLowerCase() === email
+      );
+
+      if (!user) {
+        alert('Kombinasi Nomor HP dan Email terdaftar tidak ditemukan!');
+        return;
+      }
+
+      user.password = newPin;
+      saveDB(db);
+
+      const sessionRaw = localStorage.getItem('pusdik_current_user');
+      if (sessionRaw) {
+        const sessionUser = JSON.parse(sessionRaw);
+        if (sessionUser.id === user.id) {
+          localStorage.setItem('pusdik_current_user', JSON.stringify(user));
+        }
+      }
+
+      e.target.reset();
+      switchAuthMode('login');
+      document.getElementById('loginPhone').value = user.phone;
+      showToast('PIN / kata sandi berhasil diperbarui. Silakan masuk!');
+      renderApp();
+    }
+
+    function logout() {
+      localStorage.removeItem('pusdik_current_user');
+      renderApp();
+      showToast('Anda telah keluar dari sesi.');
+    }
+
+    function showLanding() {
+      if (!localStorage.getItem('pusdik_current_user')) renderApp();
+    }
+
+    function getMemberFinancials(db, memberId) {
+      const memberLeads = db.leads.filter(l => l.memberId === memberId);
+      const verifiedLeads = memberLeads.filter(l => l.status === 'verified');
+      const verifiedCount = verifiedLeads.length;
+      const totalEarned = verifiedLeads.reduce((sum, l) => sum + getLeadCommission(l), 0);
+      const memberPayouts = db.payouts.filter(p => p.memberId === memberId);
+      const totalReservedOrPaid = memberPayouts
+        .filter(p => p.status === 'paid' || p.status === 'pending')
+        .reduce((sum, p) => sum + Number(p.amount), 0);
+      const totalPaidOnly = memberPayouts
+        .filter(p => p.status === 'paid')
+        .reduce((sum, p) => sum + Number(p.amount), 0);
+      return {
+        totalLeads: memberLeads.length,
+        verifiedCount,
+        totalEarned,
+        totalPaidOnly,
+        availableBalance: Math.max(0, totalEarned - totalReservedOrPaid)
+      };
+    }
+
+    function renderApp() {
+      const db = getDB();
+      const currentUserRaw = localStorage.getItem('pusdik_current_user');
+      const user = currentUserRaw ? JSON.parse(currentUserRaw) : null;
+
+      document.getElementById('navGuest').classList.toggle('hidden', !!user);
+      document.getElementById('navUser').classList.toggle('hidden', !user);
+      document.getElementById('landingView').classList.toggle('hidden', !!user);
+      document.getElementById('memberView').classList.toggle('hidden', !(user && user.role === 'member'));
+      document.getElementById('adminView').classList.toggle('hidden', !(user && user.role === 'admin'));
+
+      renderPublicSchedules(db);
+
+      if (user) {
+        document.getElementById('navUserBadge').innerHTML = `<i class="fa-solid fa-user-circle"></i> ${user.name} (${String(user.role).toUpperCase()})`;
+        if (user.role === 'member') renderMemberArea(db, user);
+        if (user.role === 'admin') renderAdminDashboard(db);
+      }
+    }
+
+    function renderPublicSchedules(db) {
+      const container = document.getElementById('publicScheduleGrid');
+      if (!db.schedules.length) {
+        container.innerHTML = '<div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Belum ada jadwal pelatihan yang dipublikasikan.</div>';
+        return;
+      }
+
+      container.innerHTML = db.schedules.map(s => {
+        const badgeColor = s.status === 'Buka Pendaftaran'
+          ? 'bg-emerald-100 text-emerald-700'
+          : s.status === 'Hampir Penuh'
+          ? 'bg-amber-100 text-amber-800'
+          : 'bg-rose-100 text-rose-700';
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeColor}">${s.status}</span>
+                <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-users mr-1"></i>Kuota ${s.quota}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${s.title}</h3>
+              <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <p><i class="fa-regular fa-calendar text-amber-600 w-5"></i> ${s.date}</p>
+                <p><i class="fa-solid fa-location-dot text-amber-600 w-5"></i> ${s.location}</p>
+              </div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button onclick="openAuthModal('register')" class="text-xs sm:text-sm font-extrabold text-sky-700 hover:text-sky-900">
+                Daftar Affiliate <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+              <span class="text-xs font-bold text-amber-600">Komisi 5%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMemberArea(db, user) {
+      document.getElementById('memberNameDisplay').textContent = user.name;
+      document.getElementById('memberCodeBadge').textContent = user.code;
+
+      const refLink1 = `${BASE_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`;
+      const refLink2 = `${SECOND_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`;
+
+      document.getElementById('affiliateLinkInput').value = refLink1;
+      document.getElementById('memberDirectFormLink').href = refLink1;
+
+      document.getElementById('affiliateLinkInput2').value = refLink2;
+      document.getElementById('memberDirectFormLink2').href = refLink2;
+
+      if (!document.getElementById('danaNumber').value && user.phone) {
+        document.getElementById('danaNumber').value = user.phone;
+      }
+      if (!document.getElementById('danaAccountName').value) {
+        document.getElementById('danaAccountName').value = user.name;
+      }
+
+      const fin = getMemberFinancials(db, user.id);
+      document.getElementById('statTotalLeads').textContent = fin.totalLeads;
+      document.getElementById('statVerifiedLeads').textContent = fin.verifiedCount;
+      document.getElementById('statWithdrawn').textContent = formatRupiah(fin.totalPaidOnly);
+      document.getElementById('statAvailableBalance').textContent = formatRupiah(fin.availableBalance);
+
+      const select = document.getElementById('leadScheduleSelect');
+      select.innerHTML = db.schedules.length
+        ? db.schedules.map(s => `<option value="${s.title}">${s.title} (${s.date})</option>`).join('')
+        : '<option value="Diklat Satpam Gada Pratama">Diklat Satpam Gada Pratama</option>';
+
+      document.getElementById('memberScheduleList').innerHTML = db.schedules.length
+        ? db.schedules.map(s => `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">${s.status}</span>
+              <h4 class="font-bold text-slate-900 text-sm mt-2">${s.title}</h4>
+              <p class="text-xs text-slate-600 mt-1"><i class="fa-regular fa-calendar mr-1"></i>${s.date}</p>
+              <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${s.location}</p>
+            </div>
+            <button onclick="copyPromoSchedule('${String(s.title).replace(/'/g, "\'")}', '${String(s.date).replace(/'/g, "\'")}')" class="mt-3 w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              <i class="fa-regular fa-copy mr-1"></i> Salin Teks Promosi + Link
+            </button>
+          </div>
+        `).join('')
+        : '<div class="md:col-span-2 lg:col-span-3 text-center py-6 text-xs text-slate-400">Belum ada jadwal pelatihan aktif.</div>';
+
+      const leads = db.leads.filter(l => l.memberId === user.id).reverse();
+      document.getElementById('memberLeadsTable').innerHTML = leads.length ? leads.map(l => {
+        const comm = getLeadCommission(l);
+        return `
+          <tr>
+            <td class="py-3">
+              <p class="font-bold text-slate-900">${l.leadName}</p>
+              <p class="text-xs text-slate-500">${l.leadPhone}</p>
+            </td>
+            <td class="py-3 text-xs text-slate-600">${l.scheduleTitle}</td>
+            <td class="py-3">
+              ${l.status === 'verified'
+                ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Lunas</span>'
+                : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Menunggu Verifikasi</span>'}
+            </td>
+            <td class="py-3 text-right font-bold ${l.status === 'verified' ? 'text-emerald-600' : 'text-slate-400'}">
+              ${l.status === 'verified' ? '+' + formatRupiah(comm) : 'Est. ' + formatRupiah(comm)}
+            </td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Belum ada calon peserta yang diklaim.</td></tr>';
+
+      const payouts = db.payouts.filter(p => p.memberId === user.id).reverse();
+      document.getElementById('memberPayoutsTable').innerHTML = payouts.length ? payouts.map(p => `
+        <tr>
+          <td class="py-3">
+            <p class="font-bold text-slate-900">${p.danaNumber}</p>
+            <p class="text-xs text-slate-500">${p.danaName}</p>
+          </td>
+          <td class="py-3 font-extrabold text-slate-800">${formatRupiah(p.amount)}</td>
+          <td class="py-3 text-right">
+            ${p.status === 'paid'
+              ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Terkirim DANA</span>'
+              : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700">Diproses Admin</span>'}
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="3" class="py-6 text-center text-xs text-slate-400">Belum ada riwayat penarikan fee.</td></tr>';
+    }
+
+    function copyAffiliateLink(inputId = 'affiliateLinkInput') {
+      const link = document.getElementById(inputId).value;
+      navigator.clipboard.writeText(link);
+      showToast('Link pendaftaran affiliate berhasil disalin!');
+    }
+
+    function shareAffiliateWA(inputId = 'affiliateLinkInput') {
+      const link = document.getElementById(inputId).value;
+      const text = `Halo! Pendaftaran Diklat Satpam Resmi Pusdik Caraka telah dibuka. Daftar sekarang melalui tautan resmi berikut: ${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyPromoSchedule(title, date) {
+      const link1 = document.getElementById('affiliateLinkInput').value;
+      const link2 = document.getElementById('affiliateLinkInput2').value;
+      const promo = `PENDAFTARAN DIKLAT SATPAM RESMI PUSDIK CARAKA
+Program: ${title}
+Jadwal: ${date}
+Link Pendaftaran 1: ${link1}
+Link Pendaftaran 2: ${link2}`;
+      navigator.clipboard.writeText(promo);
+      showToast('Teks promosi jadwal & link affiliate berhasil disalin!');
+    }
+
+    function submitLeadClaim(e) {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('pusdik_current_user'));
+      const db = getDB();
+      const tuitionFee = Number(document.getElementById('leadTuitionFee').value || DEFAULT_TUITION_FEE);
+      const commissionAmount = Math.round(tuitionFee * COMMISSION_RATE);
+
+      db.leads.push({
+        id: 'ld-' + Date.now(),
+        memberId: user.id,
+        memberCode: user.code,
+        memberName: user.name,
+        leadName: document.getElementById('leadName').value.trim(),
+        leadPhone: document.getElementById('leadPhone').value.trim(),
+        scheduleTitle: document.getElementById('leadScheduleSelect').value,
+        tuitionFee,
+        commissionRate: COMMISSION_RATE,
+        commissionAmount,
+        status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveDB(db);
+      document.getElementById('leadName').value = '';
+      document.getElementById('leadPhone').value = '';
+      renderApp();
+      showToast(`Klaim peserta dikirim! Estimasi komisi 5%: ${formatRupiah(commissionAmount)}`);
+    }
+
+    function fillMaxWithdraw() {
+      const user = JSON.parse(localStorage.getItem('pusdik_current_user'));
+      const fin = getMemberFinancials(getDB(), user.id);
+      document.getElementById('withdrawAmount').value = fin.availableBalance;
+    }
+
+    function submitPayoutRequest(e) {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('pusdik_current_user'));
+      const db = getDB();
+      const fin = getMemberFinancials(db, user.id);
+      const amount = Number(document.getElementById('withdrawAmount').value);
+
+      if (amount < MIN_WITHDRAW_AMOUNT) {
+        alert('Minimal penarikan adalah Rp 150.000.');
+        return;
+      }
+      if (amount > fin.availableBalance) {
+        alert('Saldo komisi Anda tidak mencukupi.');
+        return;
+      }
+
+      db.payouts.push({
+        id: 'py-' + Date.now(),
+        memberId: user.id,
+        memberName: user.name,
+        danaNumber: document.getElementById('danaNumber').value.trim(),
+        danaName: document.getElementById('danaAccountName').value.trim(),
+        amount,
+        status: 'pending',
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveDB(db);
+      document.getElementById('withdrawAmount').value = '';
+      renderApp();
+      showToast('Permintaan pencairan DANA berhasil diajukan!');
+    }
+
+    function switchAdminTab(tabName) {
+      ['members', 'leads', 'payouts', 'schedules'].forEach(t => {
+        document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        btn.className = t === tabName
+          ? 'admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white'
+          : 'admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200';
+      });
+    }
+
+    function togglePasswordVisibility(id) {
+      const span = document.getElementById(`pw-text-${id}`);
+      const btnIcon = document.getElementById(`pw-icon-${id}`);
+      const isMasked = span.dataset.masked === 'true';
+      if (isMasked) {
+        span.textContent = span.dataset.real;
+        span.dataset.masked = 'false';
+        btnIcon.className = 'fa-regular fa-eye-slash';
+      } else {
+        span.textContent = '••••••';
+        span.dataset.masked = 'true';
+        btnIcon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function renderAdminDashboard(db) {
+      const pendingMembersCount = db.users.filter(u => u.role === 'member' && u.status === 'pending').length;
+      const verifiedTotal = db.leads.filter(l => l.status === 'verified').length;
+      const pendingPayoutTotal = db.payouts.filter(p => p.status === 'pending').length;
+
+      document.getElementById('adminStatPendingMembers').textContent = pendingMembersCount;
+      document.getElementById('adminStatVerified').textContent = verifiedTotal;
+      document.getElementById('adminStatPendingPayout').textContent = pendingPayoutTotal;
+
+      const members = db.users.filter(u => u.role === 'member');
+      document.getElementById('adminMembersTable').innerHTML = members.length ? members.map(m => {
+        const fin = getMemberFinancials(db, m.id);
+        const statusBadge = m.status === 'approved'
+          ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Disetujui</span>'
+          : m.status === 'rejected'
+          ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Ditolak</span>'
+          : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Menunggu ACC</span>';
+
+        return `
+          <tr>
+            <td class="py-3">
+              <p class="font-bold text-slate-900">${m.name}</p>
+              <p class="text-xs text-slate-500">${m.phone || '-'} • ${m.email || '-'}</p>
+            </td>
+            <td class="py-3 font-mono text-xs font-bold text-amber-700">${m.code}</td>
+            <td class="py-3">
+              <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg font-mono text-xs font-bold text-slate-800">
+                <span id="pw-text-${m.id}" data-real="${m.password}" data-masked="false">${m.password}</span>
+                <button type="button" onclick="togglePasswordVisibility('${m.id}')" title="Sembunyikan/Tampilkan Sandi" class="text-slate-500 hover:text-slate-900">
+                  <i id="pw-icon-${m.id}" class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </td>
+            <td class="py-3">${statusBadge}</td>
+            <td class="py-3 font-extrabold text-slate-900">${formatRupiah(fin.availableBalance)}</td>
+            <td class="py-3 text-right space-x-1.5 whitespace-nowrap">
+              ${m.status !== 'approved'
+                ? `<button onclick="updateMemberStatus('${m.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Setujui & Kirim WA</button>`
+                : ''}
+              ${m.status !== 'rejected'
+                ? `<button onclick="updateMemberStatus('${m.id}', 'rejected')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold">Tolak</button>`
+                : ''}
+            </td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Belum ada pendaftar mitra affiliate.</td></tr>';
+
+      document.getElementById('adminLeadsTable').innerHTML = db.leads.length ? db.leads.slice().reverse().map(l => {
+        const comm = getLeadCommission(l);
+        return `
+          <tr>
+            <td class="py-3">
+              <p class="font-bold text-slate-900">${l.leadName}</p>
+              <p class="text-xs text-slate-500">${l.leadPhone} • ${l.createdAt}</p>
+            </td>
+            <td class="py-3 text-xs text-slate-600">${l.scheduleTitle}</td>
+            <td class="py-3">
+              <p class="font-semibold text-slate-800">${l.memberName}</p>
+              <span class="text-xs font-mono text-amber-700">${l.memberCode}</span>
+            </td>
+            <td class="py-3 font-bold text-slate-800">${formatRupiah(comm)}</td>
+            <td class="py-3">
+              ${l.status === 'verified'
+                ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Lunas (+${formatRupiah(comm)})</span>`
+                : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Belum Lunas</span>'}
+            </td>
+            <td class="py-3 text-right">
+              ${l.status === 'pending'
+                ? `<button onclick="verifyLead('${l.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Verifikasi Lunas (5%)</button>`
+                : '<span class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-check-double text-emerald-600"></i> Terverifikasi</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('') : '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Belum ada data calon peserta.</td></tr>';
+
+      document.getElementById('adminPayoutsTable').innerHTML = db.payouts.length ? db.payouts.slice().reverse().map(p => `
+        <tr>
+          <td class="py-3 font-bold text-slate-900">${p.memberName}</td>
+          <td class="py-3">
+            <p class="font-bold text-[#118EEA]">${p.danaNumber}</p>
+            <p class="text-xs text-slate-500">a.n. ${p.danaName}</p>
+          </td>
+          <td class="py-3 font-extrabold text-slate-900">${formatRupiah(p.amount)}</td>
+          <td class="py-3">
+            ${p.status === 'paid'
+              ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Sudah Ditransfer</span>'
+              : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Menunggu Transfer</span>'}
+          </td>
+          <td class="py-3 text-right">
+            ${p.status === 'pending'
+              ? `<button onclick="approvePayout('${p.id}')" class="px-3 py-1.5 rounded-lg dana-gradient text-white text-xs font-bold shadow">Approve & Transfer DANA</button>`
+              : '<span class="text-xs text-emerald-600 font-bold">Selesai</span>'}
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Belum ada permintaan pencairan DANA.</td></tr>';
+
+      document.getElementById('adminSchedulesTable').innerHTML = db.schedules.length ? db.schedules.map(s => `
+        <tr>
+          <td class="py-3">
+            <p class="font-bold text-slate-900">${s.title}</p>
+            <p class="text-xs text-slate-500">${s.date} • ${s.location}</p>
+          </td>
+          <td class="py-3 font-semibold">${s.quota}</td>
+          <td class="py-3">
+            <select onchange="updateScheduleStatus('${s.id}', this.value)" class="text-xs font-bold rounded-lg border border-slate-300 px-2 py-1 bg-white">
+              <option value="Buka Pendaftaran" ${s.status === 'Buka Pendaftaran' ? 'selected' : ''}>Buka Pendaftaran</option>
+              <option value="Hampir Penuh" ${s.status === 'Hampir Penuh' ? 'selected' : ''}>Hampir Penuh</option>
+              <option value="Ditutup" ${s.status === 'Ditutup' ? 'selected' : ''}>Ditutup</option>
+            </select>
+          </td>
+          <td class="py-3 text-right">
+            <button onclick="deleteSchedule('${s.id}')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Belum ada jadwal pelatihan.</td></tr>';
+    }
+
+    function updateMemberStatus(memberId, newStatus) {
+      const db = getDB();
+      const member = db.users.find(u => u.id === memberId);
+      if (member) {
+        member.status = newStatus;
+        saveDB(db);
+        renderApp();
+        if (newStatus === 'approved') {
+          triggerServerMemberApproval(member);
+          showToast(`Mitra ${member.name} disetujui! Balasan otomatis WA & Email dikirim.`);
+        } else {
+          showToast(`Akun mitra ${member.name} ditolak.`);
+        }
+      }
+    }
+
+    function verifyLead(leadId) {
+      const db = getDB();
+      const lead = db.leads.find(l => l.id === leadId);
+      if (lead) {
+        lead.status = 'verified';
+        if (!lead.commissionAmount) {
+          lead.commissionAmount = getLeadCommission(lead);
+        }
+        saveDB(db);
+        renderApp();
+        showToast(`Peserta ${lead.leadName} diverifikasi lunas (+${formatRupiah(lead.commissionAmount)} ke ${lead.memberName})`);
+      }
+    }
+
+    function approvePayout(payoutId) {
+      const db = getDB();
+      const payout = db.payouts.find(p => p.id === payoutId);
+      if (payout) {
+        payout.status = 'paid';
+        saveDB(db);
+        renderApp();
+        showToast(`Transfer DANA sebesar ${formatRupiah(payout.amount)} ke ${payout.danaNumber} disetujui!`);
+      }
+    }
+
+    function addSchedule(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.schedules.push({
+        id: 'sch-' + Date.now(),
+        title: document.getElementById('schedTitle').value.trim(),
+        date: document.getElementById('schedDate').value.trim(),
+        location: document.getElementById('schedLocation').value.trim(),
+        quota: Number(document.getElementById('schedQuota').value),
+        status: document.getElementById('schedStatus').value
+      });
+      saveDB(db);
+      e.target.reset();
+      renderApp();
+      showToast('Jadwal pelatihan baru berhasil ditambahkan!');
+    }
+
+    function updateScheduleStatus(id, newStatus) {
+      const db = getDB();
+      const sch = db.schedules.find(s => s.id === id);
+      if (sch) {
+        sch.status = newStatus;
+        saveDB(db);
+        renderApp();
+        showToast('Status jadwal diperbarui!');
+      }
+    }
+
+    function deleteSchedule(id) {
+      if (!confirm('Hapus jadwal pelatihan ini?')) return;
+      const db = getDB();
+      db.schedules = db.schedules.filter(s => s.id !== id);
+      saveDB(db);
+      renderApp();
+      showToast('Jadwal pelatihan dihapus.');
+    }
+
+    // Boot & Sinkronisasi Google Apps Script
+    renderApp();
+    syncFromAppsScript(false);
+  </script>
+</body>
+</html>
