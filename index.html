@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Program Affiliate Resmi | Pusdik Satpam Caraka</title>
+  <title>Program Affiliate & Karir Resmi | Pusdik Satpam Caraka</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -36,12 +36,13 @@
         </div>
         <div class="min-w-0">
           <span class="font-extrabold tracking-wide text-sm sm:text-lg block leading-tight truncate">PUSDIK CARAKA</span>
-          <span class="text-[10px] sm:text-[11px] text-amber-400 font-semibold tracking-wider uppercase block truncate">Mitra Affiliate Resmi</span>
+          <span class="text-[10px] sm:text-[11px] text-amber-400 font-semibold tracking-wider uppercase block truncate">Mitra Affiliate & Karir</span>
         </div>
       </a>
 
       <div id="navGuest" class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <a href="#jadwal-section" class="hidden md:inline-block text-sm text-slate-300 hover:text-amber-400 px-3 py-2 transition">Jadwal Diklat</a>
+        <a href="#lowongan-section" class="hidden md:inline-block text-sm text-slate-300 hover:text-amber-400 px-3 py-2 transition">Lowongan Kerja</a>
         <button onclick="openAuthModal('login')" class="text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg border border-slate-700 hover:bg-slate-800 transition">
           Masuk
         </button>
@@ -76,15 +77,15 @@
               Ajak Calon Siswa Diklat Gada Pratama, <span class="text-amber-400">Dapatkan Komisi Hingga 200 Ribu</span> / Peserta Lunas!
             </h1>
             <p class="text-slate-300 text-sm sm:text-lg leading-relaxed max-w-2xl">
-              Bergabunglah menjadi Mitra Affiliate resmi <strong>Pusdik Caraka</strong> dan raih komisi <strong></strong> dari setiap peserta lunas. Masuk menggunakan nomor HP terdaftar setelah akun disetujui admin, lalu cairkan komisi langsung ke akun <strong>DANA</strong> Anda.
+              Bergabunglah menjadi Mitra Affiliate resmi <strong>Pusdik Caraka</strong>, akses peluang <strong>Lowongan Kerja Security</strong> khusus mitra terdaftar, dan cairkan komisi langsung ke akun <strong>DANA</strong> Anda.
             </p>
             <div class="flex flex-col sm:flex-row gap-3 pt-1">
               <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm sm:text-base shadow-lg hover:scale-[1.01] transition text-center">
                 <i class="fa-solid fa-user-plus mr-2"></i> Daftar Affiliate Sekarang
               </button>
-              <button onclick="openAuthModal('login')" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition text-center">
-                <i class="fa-solid fa-phone mr-2"></i> Masuk Member
-              </button>
+              <a href="#lowongan-section" class="w-full sm:w-auto px-6 py-3.5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition text-center">
+                <i class="fa-solid fa-briefcase mr-2"></i> Lihat Lowongan Kerja
+              </a>
             </div>
           </div>
 
@@ -106,7 +107,7 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
-                  <span><strong>Notifikasi Otomatis:</strong> Begitu disetujui admin, notifikasi dikirim otomatis ke WA dan Email terdaftar.</span>
+                  <span><strong>Akses Lowongan Kerja:</strong> Peluang penempatan kerja khusus untuk mitra affiliate yang telah terdaftar dan disetujui.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5 shrink-0"></i>
@@ -133,6 +134,32 @@
       </div>
 
       <div id="publicScheduleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+    </section>
+
+    <!-- ==================== LOWONGAN PEKERJAAN PUBLIK (DIARAHKAN DAFTAR AFFILIATE) ==================== -->
+    <section id="lowongan-section" class="py-12 sm:py-16 bg-slate-100/80 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Karir & Penempatan</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1">Informasi Lowongan Pekerjaan</h2>
+            <p class="text-slate-600 text-xs sm:text-sm mt-1">
+              Untuk melamar lowongan kerja, silakan <strong>Daftar Affiliate</strong> terlebih dahulu dan masuk ke Member Area.
+            </p>
+          </div>
+          <div class="w-full md:w-72">
+            <input
+              id="jobSearchInput"
+              type="text"
+              oninput="renderPublicJobs()"
+              placeholder="Cari posisi atau lokasi kerja..."
+              class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div id="publicJobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      </div>
     </section>
   </main>
 
@@ -220,9 +247,17 @@
       <div id="memberScheduleList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
     </div>
 
+    <!-- Lowongan Pekerjaan Khusus Mitra Affiliate -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div class="mb-4">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900"><i class="fa-solid fa-briefcase text-sky-600 mr-2"></i>Lowongan Pekerjaan Tersedia (Khusus Mitra Affiliate)</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Klik lamar untuk mengajukan lamaran pekerjaan Anda secara langsung.</p>
+      </div>
+      <div id="memberJobsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
     <!-- Grid: Klaim Peserta & Tarik Fee DANA -->
     <div class="grid lg:grid-cols-12 gap-5 sm:gap-6">
-      <!-- Form Klaim Calon Peserta -->
       <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
         <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">
           <i class="fa-solid fa-user-plus text-amber-500 mr-2"></i>Klaim Data Calon Peserta
@@ -256,7 +291,6 @@
         </form>
       </div>
 
-      <!-- Form Pencairan ke DANA -->
       <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-1">
           <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
@@ -329,10 +363,10 @@
     <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg">
       <div class="space-y-2.5">
         <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Panel Administrator</span>
-        <h1 class="text-xl sm:text-3xl font-extrabold">Dashboard Admin Pusdik Caraka</h1>
-        <p class="text-slate-400 text-xs sm:text-sm">Setujui pendaftaran mitra, verifikasi peserta, & proses payout DANA.</p>
+        <h1 class="text-xl sm:text-3xl font-extrabold">Dashboard Admin</h1>
+        <p class="text-slate-400 text-xs sm:text-sm">Setujui pendaftaran mitra, kelola lowongan & flayer, verifikasi peserta, & proses payout DANA.</p>
       </div>
-      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         <div class="bg-slate-800 border border-slate-700 px-3 sm:px-4 py-2.5 rounded-xl text-center">
           <p class="text-[10px] sm:text-[11px] text-slate-400">Mitra Pending</p>
           <p id="adminStatPendingMembers" class="text-lg sm:text-xl font-extrabold text-sky-400">0</p>
@@ -345,13 +379,20 @@
           <p class="text-[10px] sm:text-[11px] text-slate-400">Pending DANA</p>
           <p id="adminStatPendingPayout" class="text-lg sm:text-xl font-extrabold text-amber-400">0</p>
         </div>
+        <div class="bg-slate-800 border border-slate-700 px-3 sm:px-4 py-2.5 rounded-xl text-center">
+          <p class="text-[10px] sm:text-[11px] text-slate-400">Lowongan Aktif</p>
+          <p id="adminStatActiveJobs" class="text-lg sm:text-xl font-extrabold text-purple-400">0</p>
+        </div>
       </div>
     </div>
 
-    <!-- Admin Navigation Tabs (Mobile Scrollable) -->
+    <!-- Admin Navigation Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 pb-3">
       <button onclick="switchAdminTab('members')" id="tabBtn-members" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white">
         <i class="fa-solid fa-users mr-1.5"></i> Persetujuan & Data Mitra
+      </button>
+      <button onclick="switchAdminTab('jobs')" id="tabBtn-jobs" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200">
+        <i class="fa-solid fa-briefcase mr-1.5"></i> Lowongan & Pelamar
       </button>
       <button onclick="switchAdminTab('leads')" id="tabBtn-leads" class="admin-tab-btn shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200">
         <i class="fa-solid fa-user-check mr-1.5"></i> Verifikasi Peserta
@@ -364,33 +405,155 @@
       </button>
     </div>
 
-    <!-- Tab 1: Persetujuan & Data Mitra -->
-    <div id="adminTab-members" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+    <!-- Tab 1: Persetujuan & Data Mitra (Maksimal 10 terlihat, sisanya scroll, terbaru di atas) -->
+    <div id="adminTab-members" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Persetujuan Pendaftaran & Data Akun Mitra</h2>
-          <p class="text-xs text-slate-500">Menyetujui mitra akan memicu notifikasi otomatis ke WhatsApp (via Webhook API) dan Email terdaftar.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
+            Persetujuan Pendaftaran & Data Akun Mitra
+            <span id="adminMembersCountBadge" class="ml-2 text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">0 Mitra</span>
+          </h2>
+          <p class="text-xs text-slate-500">Pendaftar terbaru ditempatkan paling atas. Menampilkan 10 mitra pertama, gulir (scroll) ke bawah untuk melihat selebihnya.</p>
         </div>
         <button onclick="downloadAdminExcelReport('members')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
           <i class="fa-solid fa-file-excel"></i> Export Excel Mitra
         </button>
       </div>
-      <table class="w-full min-w-[700px] text-left text-sm">
-        <thead>
-          <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
-            <th class="pb-3">Nama & Kontak Mitra</th>
-            <th class="pb-3">Kode Referral</th>
-            <th class="pb-3">PIN / Kata Sandi</th>
-            <th class="pb-3">Status Akun</th>
-            <th class="pb-3">Saldo Aktif</th>
-            <th class="pb-3 text-right">Persetujuan</th>
-          </tr>
-        </thead>
-        <tbody id="adminMembersTable" class="divide-y divide-slate-100"></tbody>
-      </table>
+
+      <div id="adminMembersScrollBox" class="overflow-x-auto overflow-y-auto max-h-[580px] border border-slate-200 rounded-xl">
+        <table class="w-full min-w-[700px] text-left text-sm">
+          <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-xs text-slate-600 uppercase">
+            <tr>
+              <th class="py-3 px-3">No. & Nama Mitra</th>
+              <th class="py-3 px-3">Kode Referral</th>
+              <th class="py-3 px-3">PIN / Kata Sandi</th>
+              <th class="py-3 px-3">Status Akun</th>
+              <th class="py-3 px-3">Saldo Aktif</th>
+              <th class="py-3 px-3 text-right">Persetujuan</th>
+            </tr>
+          </thead>
+          <tbody id="adminMembersTable" class="divide-y divide-slate-100 bg-white"></tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- Tab 2: Verifikasi Peserta -->
+    <!-- Tab 2: Kelola Lowongan Pekerjaan (Upload Flayer + Link Pendaftaran) & Pelamar -->
+    <div id="adminTab-jobs" class="hidden space-y-6">
+      <div class="grid lg:grid-cols-12 gap-5 sm:gap-6">
+        <!-- Form Input Lowongan oleh Admin -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm h-fit">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Input Lowongan Pekerjaan Baru</h2>
+          <p class="text-xs text-slate-500 mb-4">Unggah flayer lowongan & cantumkan link pendaftaran jika ada.</p>
+          <form onsubmit="addJob(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Posisi / Jabatan</label>
+              <input type="text" id="jobTitleInput" required placeholder="Contoh: Satpam Gada Pratama" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Penempatan</label>
+              <input type="text" id="jobLocationInput" required placeholder="Bandung / Jabodetabek" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tipe Kerja</label>
+                <select id="jobTypeInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                  <option value="Full-Time">Full-Time</option>
+                  <option value="Kontrak / Tetap">Kontrak / Tetap</option>
+                  <option value="Shift">Shift</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kuota</label>
+                <input type="number" id="jobQuotaInput" required value="10" min="1" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+                <select id="jobStatusInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                  <option value="Dibuka">Dibuka</option>
+                  <option value="Ditutup">Ditutup</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Gaji / Tunjangan</label>
+                <input type="text" id="jobSalaryInput" placeholder="UMK + Tunjangan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Batas Lamaran</label>
+                <input type="date" id="jobDeadlineInput" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Link Pendaftaran (Opsional / Jika Ada)</label>
+              <input type="url" id="jobRegisterUrlInput" placeholder="https://forms.gle/... atau link formulir luar" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Upload Flayer Lowongan (Gambar JPG/PNG/WEBP)</label>
+              <input type="file" id="jobFlyerInput" accept="image/*" onchange="previewJobFlyer(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white hover:file:bg-slate-800 border border-slate-300 rounded-xl p-1.5 bg-white" />
+              <div id="jobFlyerPreviewBox" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <img id="jobFlyerPreviewImg" src="" alt="Preview Flayer" class="w-full max-h-48 object-contain" />
+                <button type="button" onclick="clearJobFlyerInput()" class="absolute top-2 right-2 bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">Hapus Flayer</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kualifikasi</label>
+              <textarea id="jobReqInput" rows="2" placeholder="Sertifikat Gada Pratama, sehat jasmani & rohani..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Pekerjaan</label>
+              <textarea id="jobDescInput" rows="2" placeholder="Tugas & tanggung jawab pengamanan..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow">
+              <i class="fa-solid fa-plus mr-1"></i> Publikasikan Lowongan
+            </button>
+          </form>
+        </div>
+
+        <!-- Daftar Lowongan & Pelamar -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-4">Daftar Lowongan Aktif (Terbaru di Atas)</h2>
+            <table class="w-full min-w-[520px] text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                  <th class="pb-3">Flayer & Posisi</th>
+                  <th class="pb-3">Link / Kuota</th>
+                  <th class="pb-3">Status</th>
+                  <th class="pb-3 text-right">Hapus</th>
+                </tr>
+              </thead>
+              <tbody id="adminJobsTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Daftar Pelamar Lowongan Kerja</h2>
+                <p class="text-xs text-slate-500">Pelamar merupakan mitra affiliate yang mengajukan lamaran dari Member Area.</p>
+              </div>
+              <button onclick="downloadAdminExcelReport('applicants')" class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+                <i class="fa-solid fa-file-excel"></i> Export Excel Pelamar
+              </button>
+            </div>
+            <table class="w-full min-w-[520px] text-left text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                  <th class="pb-3">Nama Pelamar & Kode</th>
+                  <th class="pb-3">Posisi Dilamar</th>
+                  <th class="pb-3">Status</th>
+                  <th class="pb-3 text-right">Aksi Admin</th>
+                </tr>
+              </thead>
+              <tbody id="adminJobApplicantsTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Verifikasi Peserta -->
     <div id="adminTab-leads" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Verifikasi Pembayaran Calon Peserta Diklat (Komisi 5%)</h2>
@@ -413,7 +576,7 @@
       </table>
     </div>
 
-    <!-- Tab 3: Kelola Pencairan DANA -->
+    <!-- Tab 4: Kelola Pencairan DANA -->
     <div id="adminTab-payouts" class="hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm overflow-x-auto">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Permintaan Pencairan Fee ke DANA</h2>
@@ -435,7 +598,7 @@
       </table>
     </div>
 
-    <!-- Tab 4: Kelola Jadwal Pelatihan -->
+    <!-- Tab 5: Kelola Jadwal Pelatihan -->
     <div id="adminTab-schedules" class="hidden grid lg:grid-cols-12 gap-5 sm:gap-6">
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm h-fit">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1">Tambah Jadwal Pelatihan Baru</h2>
@@ -495,6 +658,21 @@
     </div>
   </section>
 
+  <!-- ==================== MODAL PREVIEW FLAYER FULLSCREEN ==================== -->
+  <div id="flyerModal" onclick="closeFlyerModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-2xl w-full p-4 shadow-2xl relative space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="flyerModalTitle" class="text-sm sm:text-base font-extrabold text-slate-900">Flayer Lowongan</h3>
+        <button onclick="closeFlyerModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="bg-slate-100 rounded-xl overflow-hidden flex items-center justify-center max-h-[75vh]">
+        <img id="flyerModalImg" src="" alt="Flayer Lowongan" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== AUTH MODAL (LOGIN NO. HP / REGISTER / LUPA PIN) ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
@@ -507,7 +685,7 @@
         <button id="authSwitchRegister" onclick="switchAuthMode('register')" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600">Daftar Affiliate</button>
       </div>
 
-      <!-- Form Login (Nomor HP Terdaftar) -->
+      <!-- Form Login -->
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP Terdaftar</label>
@@ -529,6 +707,9 @@
 
       <!-- Form Register -->
       <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+        <p class="text-xs text-slate-500 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          Setelah akun Affiliate Anda disetujui Admin, Anda dapat masuk ke Member Area untuk promosi diklat sekaligus melamar lowongan kerja.
+        </p>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Mitra</label>
           <input type="text" id="regName" required placeholder="Nama lengkap Anda" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base sm:text-sm" />
@@ -587,8 +768,8 @@
   </div>
 
   <script>
-    const COMMISSION_RATE = 0.05; // 5% komisi
-    const DEFAULT_TUITION_FEE = 4000000; // Estimasi biaya diklat default (5% = Rp 200.000)
+    const COMMISSION_RATE = 0.05;
+    const DEFAULT_TUITION_FEE = 4000000;
     const MIN_WITHDRAW_AMOUNT = 150000;
     const BASE_REGISTRATION_URL = 'https://carakasaktiutama.orderonline.id/gada-pratama-2';
     const SECOND_REGISTRATION_URL = 'https://carakasaktiutama.orderonline.id/diklat-satpam-gada-ptratama';
@@ -596,6 +777,8 @@
     const DRIVE_FOLDER_ID = '1L42g-k3rR40JxHS0kzSGAAlUt-hf0DwN';
     const WA_API_KEY = 'MNQTLVH0XIUM318C';
     const STORAGE_KEY = 'pusdik_caraka_affiliate_db_v4';
+
+    let pendingFlyerDataUrl = '';
 
     const DEFAULT_ADMIN_USER = {
       id: 'u-admin-caraka',
@@ -607,6 +790,24 @@
       status: 'approved',
       code: 'CRK-ADMIN'
     };
+
+    const DEFAULT_JOBS = [
+      {
+        id: 'job-default-1',
+        title: 'Satpam / Security Garda Pratama',
+        location: 'Bandung & Jawa Barat',
+        employmentType: 'Kontrak / Tetap',
+        salary: 'UMK Setempat + Tunjangan',
+        quota: 25,
+        deadline: '2027-01-31',
+        status: 'Dibuka',
+        registerUrl: '',
+        flyerUrl: '',
+        requirements: 'Memiliki sertifikat/ijazah Gada Pratama, sehat jasmani & rohani, tinggi badan proporsional, siap kerja shift.',
+        description: 'Penempatan tenaga pengamanan profesional di area perkantoran, kawasan industri, dan fasilitas komersial.',
+        createdAt: '2026-12-15'
+      }
+    ];
 
     function getLeadCommission(lead) {
       if (!lead) return 0;
@@ -643,7 +844,9 @@
         users: [{ ...DEFAULT_ADMIN_USER }],
         schedules: [],
         leads: [],
-        payouts: []
+        payouts: [],
+        jobs: [...DEFAULT_JOBS],
+        jobApplicants: []
       };
     }
 
@@ -654,7 +857,9 @@
         users: ensureDefaultAdmin(rawDB.users),
         schedules: Array.isArray(rawDB.schedules) ? rawDB.schedules : base.schedules,
         leads: Array.isArray(rawDB.leads) ? rawDB.leads : base.leads,
-        payouts: Array.isArray(rawDB.payouts) ? rawDB.payouts : base.payouts
+        payouts: Array.isArray(rawDB.payouts) ? rawDB.payouts : base.payouts,
+        jobs: Array.isArray(rawDB.jobs) ? rawDB.jobs : base.jobs,
+        jobApplicants: Array.isArray(rawDB.jobApplicants) ? rawDB.jobApplicants : base.jobApplicants
       };
     }
 
@@ -663,9 +868,7 @@
       if (raw) {
         try {
           return normalizeDB(JSON.parse(raw));
-        } catch (e) {
-          // fallback ke kosong
-        }
+        } catch (e) {}
       }
       const initialDB = getEmptyDB();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(initialDB));
@@ -725,7 +928,7 @@
         const res = await fetch(urlWithFolder, { cache: 'no-store' });
         const payload = await res.json();
         const remoteDB = payload && payload.db ? payload.db : payload;
-        if (remoteDB && typeof remoteDB === 'object' && ('users' in remoteDB || 'schedules' in remoteDB || 'leads' in remoteDB || 'payouts' in remoteDB)) {
+        if (remoteDB && typeof remoteDB === 'object' && ('users' in remoteDB || 'schedules' in remoteDB || 'leads' in remoteDB || 'payouts' in remoteDB || 'jobs' in remoteDB)) {
           const merged = normalizeDB(remoteDB);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
 
@@ -764,6 +967,235 @@
       setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
+    // ==================== FLAYER UPLOAD & PREVIEW ====================
+    function previewJobFlyer(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          // Kompres gambar maksimal lebar 800px agar ringan di localStorage & Google Drive
+          const maxWidth = 800;
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          pendingFlyerDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          document.getElementById('jobFlyerPreviewImg').src = pendingFlyerDataUrl;
+          document.getElementById('jobFlyerPreviewBox').classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearJobFlyerInput() {
+      pendingFlyerDataUrl = '';
+      const input = document.getElementById('jobFlyerInput');
+      if (input) input.value = '';
+      const box = document.getElementById('jobFlyerPreviewBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function openFlyerModal(jobId) {
+      const db = getDB();
+      const job = db.jobs.find(j => j.id === jobId);
+      if (!job || !job.flyerUrl) return;
+      document.getElementById('flyerModalTitle').textContent = job.title;
+      document.getElementById('flyerModalImg').src = job.flyerUrl;
+      document.getElementById('flyerModal').classList.remove('hidden');
+    }
+
+    function closeFlyerModal() {
+      document.getElementById('flyerModal').classList.add('hidden');
+    }
+
+    // ==================== LOWONGAN PEKERJAAN (PUBLIK -> DAFTAR AFFILIATE, MEMBER -> LAMAR) ====================
+    function renderPublicJobs(db = getDB()) {
+      const container = document.getElementById('publicJobsGrid');
+      if (!container) return;
+
+      const keyword = (document.getElementById('jobSearchInput')?.value || '').trim().toLowerCase();
+      const list = db.jobs.slice().reverse().filter(j => {
+        if (!keyword) return true;
+        return (
+          String(j.title || '').toLowerCase().includes(keyword) ||
+          String(j.location || '').toLowerCase().includes(keyword)
+        );
+      });
+
+      if (!list.length) {
+        container.innerHTML = '<div class="md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Belum ada lowongan pekerjaan yang tersedia.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(j => {
+        const isOpen = j.status === 'Dibuka';
+        const badgeColor = isOpen ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700';
+        const flyerBlock = j.flyerUrl
+          ? `<div onclick="openFlyerModal('${j.id}')" title="Klik untuk memperbesar flayer" class="cursor-pointer mb-4 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 relative group">
+              <img src="${j.flyerUrl}" alt="Flayer ${j.title}" class="w-full h-44 object-cover group-hover:scale-[1.02] transition" />
+              <span class="absolute bottom-2 right-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-1 rounded-md">
+                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Lihat Flayer
+              </span>
+            </div>`
+          : '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              ${flyerBlock}
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeColor}">${j.status}</span>
+                <span class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-users mr-1"></i>Kuota ${j.quota}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${j.title}</h3>
+              <div class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <p><i class="fa-solid fa-location-dot text-amber-600 w-5"></i> ${j.location} (${j.employmentType})</p>
+                <p><i class="fa-solid fa-money-bill-wave text-emerald-600 w-5"></i> ${j.salary || 'Sesuai Kesepakatan'}</p>
+                <p><i class="fa-regular fa-calendar text-slate-500 w-5"></i> Batas: ${j.deadline || '-'}</p>
+              </div>
+              ${j.description ? `<p class="mt-3 text-xs text-slate-600 leading-relaxed">${j.description}</p>` : ''}
+              ${j.requirements ? `<p class="mt-2 text-xs text-slate-500"><strong class="text-slate-700">Kualifikasi:</strong> ${j.requirements}</p>` : ''}
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+              <button
+                type="button"
+                ${!isOpen ? 'disabled' : ''}
+                onclick="handlePublicJobClick('${j.id}')"
+                class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                  isOpen
+                    ? 'gold-gradient text-slate-950 hover:opacity-95 shadow'
+                    : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                }">
+                <i class="fa-solid fa-user-plus mr-1.5"></i>${isOpen ? 'Daftar Affiliate untuk Melamar' : 'Lowongan Ditutup'}
+              </button>
+              <p class="text-[11px] text-center text-slate-400">Hanya mitra affiliate terdaftar yang dapat melamar lowongan.</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Halaman publik mengarahkan user daftar dulu sebagai affiliate
+    function handlePublicJobClick(jobId) {
+      const userRaw = localStorage.getItem('pusdik_current_user');
+      if (!userRaw) {
+        showToast('Silakan daftar sebagai Mitra Affiliate terlebih dahulu untuk melamar lowongan.');
+        openAuthModal('register');
+        return;
+      }
+      applyJobAsMember(jobId);
+    }
+
+    // Melamar hanya bisa dilakukan setelah menjadi affiliate (masuk di Member Area)
+    function applyJobAsMember(jobId) {
+      const userRaw = localStorage.getItem('pusdik_current_user');
+      if (!userRaw) {
+        openAuthModal('register');
+        return;
+      }
+      const user = JSON.parse(userRaw);
+      if (user.role !== 'member' || user.status !== 'approved') {
+        alert('Lamaran pekerjaan hanya dapat diajukan oleh akun Mitra Affiliate yang telah disetujui.');
+        return;
+      }
+
+      const db = getDB();
+      const job = db.jobs.find(j => j.id === jobId);
+      if (!job || job.status !== 'Dibuka') return;
+
+      const alreadyApplied = db.jobApplicants.some(a => a.jobId === job.id && a.userId === user.id);
+      if (!alreadyApplied) {
+        db.jobApplicants.push({
+          id: 'ja-' + Date.now(),
+          jobId: job.id,
+          jobTitle: job.title,
+          applicantName: user.name,
+          applicantPhone: user.phone || '-',
+          applicantEmail: user.email || '-',
+          memberCode: user.code || '-',
+          userId: user.id,
+          status: 'Menunggu Review',
+          appliedAt: new Date().toISOString().slice(0, 10)
+        });
+        saveDB(db);
+        renderApp();
+      }
+
+      if (job.registerUrl) {
+        showToast(`Data tercatat! Mengarahkan ke link pendaftaran "${job.title}"...`);
+        window.open(job.registerUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(
+          alreadyApplied
+            ? `Anda sudah terdaftar melamar posisi "${job.title}".`
+            : `Lamaran untuk posisi "${job.title}" berhasil dikirim ke Admin!`
+        );
+      }
+    }
+
+    function addJob(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.jobs.push({
+        id: 'job-' + Date.now(),
+        title: document.getElementById('jobTitleInput').value.trim(),
+        location: document.getElementById('jobLocationInput').value.trim(),
+        employmentType: document.getElementById('jobTypeInput').value,
+        quota: Number(document.getElementById('jobQuotaInput').value || 1),
+        status: document.getElementById('jobStatusInput').value,
+        salary: document.getElementById('jobSalaryInput').value.trim() || 'Sesuai Kesepakatan',
+        deadline: document.getElementById('jobDeadlineInput').value || '-',
+        registerUrl: document.getElementById('jobRegisterUrlInput').value.trim(),
+        flyerUrl: pendingFlyerDataUrl || '',
+        requirements: document.getElementById('jobReqInput').value.trim(),
+        description: document.getElementById('jobDescInput').value.trim(),
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      saveDB(db);
+      e.target.reset();
+      clearJobFlyerInput();
+      renderApp();
+      showToast('Lowongan pekerjaan baru berhasil dipublikasikan!');
+    }
+
+    function updateJobStatus(jobId, newStatus) {
+      const db = getDB();
+      const job = db.jobs.find(j => j.id === jobId);
+      if (job) {
+        job.status = newStatus;
+        saveDB(db);
+        renderApp();
+        showToast('Status lowongan diperbarui!');
+      }
+    }
+
+    function deleteJob(jobId) {
+      if (!confirm('Hapus lowongan pekerjaan ini?')) return;
+      const db = getDB();
+      db.jobs = db.jobs.filter(j => j.id !== jobId);
+      saveDB(db);
+      renderApp();
+      showToast('Lowongan pekerjaan dihapus.');
+    }
+
+    function updateApplicantStatus(appId, newStatus) {
+      const db = getDB();
+      const app = db.jobApplicants.find(a => a.id === appId);
+      if (app) {
+        app.status = newStatus;
+        saveDB(db);
+        renderApp();
+        showToast(`Status pelamar ${app.applicantName} diubah menjadi ${newStatus}.`);
+      }
+    }
+
     // ==================== EXPORT LAPORAN EXCEL (.XLSX) ====================
     function autoFitColumns(ws, rows) {
       if (!rows || !rows.length) return;
@@ -787,9 +1219,8 @@
       const wb = XLSX.utils.book_new();
       const dateStr = new Date().toISOString().slice(0, 10);
 
-      // Sheet 1: Data Mitra Affiliate
       if (type === 'all' || type === 'members') {
-        const members = db.users.filter(u => u.role === 'member');
+        const members = db.users.filter(u => u.role === 'member').slice().reverse();
         const memberRows = members.length ? members.map((m, idx) => {
           const fin = getMemberFinancials(db, m.id);
           return {
@@ -812,9 +1243,26 @@
         XLSX.utils.book_append_sheet(wb, wsMembers, 'Data Mitra');
       }
 
-      // Sheet 2: Data Calon Peserta Diklat
+      if (type === 'all' || type === 'applicants') {
+        const applicants = db.jobApplicants.slice().reverse();
+        const appRows = applicants.length ? applicants.map((a, idx) => ({
+          'No': idx + 1,
+          'Tanggal Melamar': a.appliedAt || '-',
+          'Nama Pelamar': a.applicantName,
+          'Kode Affiliate': a.memberCode || '-',
+          'No. HP / WhatsApp': a.applicantPhone || '-',
+          'Email': a.applicantEmail || '-',
+          'Posisi Dilamar': a.jobTitle,
+          'Status Lamaran': a.status
+        })) : [{ 'Keterangan': 'Belum ada data pelamar lowongan kerja' }];
+
+        const wsApplicants = XLSX.utils.json_to_sheet(appRows);
+        autoFitColumns(wsApplicants, appRows);
+        XLSX.utils.book_append_sheet(wb, wsApplicants, 'Pelamar Kerja');
+      }
+
       if (type === 'all' || type === 'leads') {
-        const leadRows = db.leads.length ? db.leads.map((l, idx) => ({
+        const leadRows = db.leads.length ? db.leads.slice().reverse().map((l, idx) => ({
           'No': idx + 1,
           'Tanggal Input': l.createdAt || '-',
           'Nama Calon Peserta': l.leadName,
@@ -832,9 +1280,8 @@
         XLSX.utils.book_append_sheet(wb, wsLeads, 'Calon Peserta');
       }
 
-      // Sheet 3: Pencairan Fee DANA
       if (type === 'all' || type === 'payouts') {
-        const payoutRows = db.payouts.length ? db.payouts.map((p, idx) => ({
+        const payoutRows = db.payouts.length ? db.payouts.slice().reverse().map((p, idx) => ({
           'No': idx + 1,
           'Tanggal Pengajuan': p.createdAt || '-',
           'Nama Mitra': p.memberName,
@@ -849,7 +1296,6 @@
         XLSX.utils.book_append_sheet(wb, wsPayouts, 'Pencairan DANA');
       }
 
-      // Sheet 4: Jadwal Pelatihan
       if (type === 'all' || type === 'schedules') {
         const scheduleRows = db.schedules.length ? db.schedules.map((s, idx) => ({
           'No': idx + 1,
@@ -868,6 +1314,7 @@
       const fileNameMap = {
         all: `Laporan_Lengkap_Affiliate_Caraka_${dateStr}.xlsx`,
         members: `Laporan_Data_Mitra_Caraka_${dateStr}.xlsx`,
+        applicants: `Laporan_Pelamar_Lowongan_Caraka_${dateStr}.xlsx`,
         leads: `Laporan_Calon_Peserta_Caraka_${dateStr}.xlsx`,
         payouts: `Laporan_Pencairan_DANA_Caraka_${dateStr}.xlsx`,
         schedules: `Laporan_Jadwal_Diklat_Caraka_${dateStr}.xlsx`
@@ -875,73 +1322,6 @@
 
       XLSX.writeFile(wb, fileNameMap[type] || fileNameMap.all);
       showToast('File laporan Excel (.xlsx) berhasil diunduh!');
-    }
-
-    function downloadMemberExcelReport() {
-      if (typeof XLSX === 'undefined') {
-        alert('Library Excel belum siap. Pastikan koneksi internet aktif lalu muat ulang halaman.');
-        return;
-      }
-
-      const userRaw = localStorage.getItem('pusdik_current_user');
-      if (!userRaw) return;
-      const user = JSON.parse(userRaw);
-      const db = getDB();
-      const fin = getMemberFinancials(db, user.id);
-      const wb = XLSX.utils.book_new();
-      const dateStr = new Date().toISOString().slice(0, 10);
-
-      // Sheet 1: Ringkasan Akun Mitra
-      const summaryRows = [{
-        'Nama Mitra': user.name,
-        'No. HP Terdaftar': user.phone || '-',
-        'Email': user.email || '-',
-        'Kode Referral': user.code,
-        'Link Affiliate 1': `${BASE_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`,
-        'Link Affiliate 2': `${SECOND_REGISTRATION_URL}?ref=${encodeURIComponent(user.code)}`,
-        'Total Calon Peserta': fin.totalLeads,
-        'Peserta Lunas': fin.verifiedCount,
-        'Total Komisi 5% Didapat (Rp)': fin.totalEarned,
-        'Total Fee Ditarik (Rp)': fin.totalPaidOnly,
-        'Saldo Siap Cair (Rp)': fin.availableBalance
-      }];
-      const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-      autoFitColumns(wsSummary, summaryRows);
-      XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan Komisi');
-
-      // Sheet 2: Daftar Calon Peserta Mitra
-      const myLeads = db.leads.filter(l => l.memberId === user.id);
-      const leadRows = myLeads.length ? myLeads.map((l, idx) => ({
-        'No': idx + 1,
-        'Tanggal Klaim': l.createdAt || '-',
-        'Nama Calon Peserta': l.leadName,
-        'No. WhatsApp': l.leadPhone,
-        'Gelombang Pelatihan': l.scheduleTitle,
-        'Biaya Diklat (Rp)': Number(l.tuitionFee || l.orderAmount || DEFAULT_TUITION_FEE),
-        'Status': l.status === 'verified' ? 'Lunas' : 'Menunggu Verifikasi',
-        'Komisi 5% (Rp)': l.status === 'verified' ? getLeadCommission(l) : 0
-      })) : [{ 'Keterangan': 'Belum ada data calon peserta' }];
-      const wsLeads = XLSX.utils.json_to_sheet(leadRows);
-      autoFitColumns(wsLeads, leadRows);
-      XLSX.utils.book_append_sheet(wb, wsLeads, 'Daftar Peserta');
-
-      // Sheet 3: Riwayat Pencairan DANA
-      const myPayouts = db.payouts.filter(p => p.memberId === user.id);
-      const payoutRows = myPayouts.length ? myPayouts.map((p, idx) => ({
-        'No': idx + 1,
-        'Tanggal Pengajuan': p.createdAt || '-',
-        'Nomor Akun DANA': p.danaNumber,
-        'Atas Nama DANA': p.danaName,
-        'Nominal (Rp)': Number(p.amount || 0),
-        'Status': p.status === 'paid' ? 'Terkirim DANA' : 'Diproses Admin'
-      })) : [{ 'Keterangan': 'Belum ada riwayat pencairan DANA' }];
-      const wsPayouts = XLSX.utils.json_to_sheet(payoutRows);
-      autoFitColumns(wsPayouts, payoutRows);
-      XLSX.utils.book_append_sheet(wb, wsPayouts, 'Riwayat DANA');
-
-      const safeCode = String(user.code || 'MITRA').replace(/[^a-zA-Z0-9_-]/g, '_');
-      XLSX.writeFile(wb, `Laporan_Affiliate_${safeCode}_${dateStr}.xlsx`);
-      showToast('Laporan Excel pribadi Anda berhasil diunduh!');
     }
 
     function openAuthModal(mode = 'login') {
@@ -1040,7 +1420,7 @@
       e.target.reset();
       closeAuthModal();
       renderApp();
-      alert('Pendaftaran mitra berhasil dikirim! Balasan otomatis akan dikirim ke WhatsApp Anda, dan setelah disetujui Admin, notifikasi aktif akan dikirim ke WA & Email.');
+      alert('Pendaftaran mitra berhasil dikirim! Setelah disetujui Admin, silakan masuk untuk melamar lowongan kerja & promosi affiliate.');
     }
 
     function handleResetPin(e) {
@@ -1120,6 +1500,7 @@
       document.getElementById('adminView').classList.toggle('hidden', !(user && user.role === 'admin'));
 
       renderPublicSchedules(db);
+      renderPublicJobs(db);
 
       if (user) {
         document.getElementById('navUserBadge').innerHTML = `<i class="fa-solid fa-user-circle"></i> ${user.name} (${String(user.role).toUpperCase()})`;
@@ -1212,6 +1593,62 @@
         `).join('')
         : '<div class="md:col-span-2 lg:col-span-3 text-center py-6 text-xs text-slate-400">Belum ada jadwal pelatihan aktif.</div>';
 
+      // Render Lowongan Kerja Khusus Mitra Affiliate
+      const memberJobsEl = document.getElementById('memberJobsList');
+      if (memberJobsEl) {
+        memberJobsEl.innerHTML = db.jobs.length
+          ? db.jobs.slice().reverse().map(j => {
+            const isOpen = j.status === 'Dibuka';
+            const alreadyApplied = db.jobApplicants.some(a => a.jobId === j.id && a.userId === user.id);
+            const flyerPreview = j.flyerUrl
+              ? `<div onclick="openFlyerModal('${j.id}')" class="cursor-pointer mb-3 rounded-lg overflow-hidden border border-slate-200 bg-white relative">
+                  <img src="${j.flyerUrl}" alt="Flayer ${j.title}" class="w-full h-36 object-cover" />
+                  <span class="absolute bottom-1.5 right-1.5 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded">Perbesar Flayer</span>
+                </div>`
+              : '';
+
+            return `
+              <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 flex flex-col justify-between">
+                <div>
+                  ${flyerPreview}
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold ${isOpen ? 'text-emerald-700 bg-emerald-100' : 'text-rose-700 bg-rose-100'} px-2 py-0.5 rounded">${j.status}</span>
+                    <span class="text-[11px] text-slate-500">Kuota ${j.quota}</span>
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-sm mt-2">${j.title}</h4>
+                  <p class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${j.location} • ${j.employmentType}</p>
+                  <p class="text-xs text-emerald-700 font-semibold mt-0.5"><i class="fa-solid fa-money-bill-wave mr-1"></i>${j.salary}</p>
+                  ${j.requirements ? `<p class="text-[11px] text-slate-500 mt-1.5 line-clamp-2">${j.requirements}</p>` : ''}
+                </div>
+                <div class="mt-3 space-y-1.5">
+                  <button
+                    type="button"
+                    ${!isOpen ? 'disabled' : ''}
+                    onclick="applyJobAsMember('${j.id}')"
+                    class="w-full py-2.5 rounded-lg text-xs font-bold transition ${
+                      !isOpen
+                        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                        : alreadyApplied
+                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        : 'navy-gradient text-white hover:opacity-95'
+                    }">
+                    ${
+                      !isOpen
+                        ? 'Lowongan Ditutup'
+                        : jobHasExternalLink(j)
+                        ? '<i class="fa-solid fa-up-right-from-square mr-1"></i> Lamar & Buka Link Pendaftaran'
+                        : alreadyApplied
+                        ? '<i class="fa-solid fa-check mr-1"></i> Sudah Melamar'
+                        : '<i class="fa-solid fa-paper-plane mr-1"></i> Lamar Pekerjaan Ini'
+                    }
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')
+          : '<div class="md:col-span-2 lg:col-span-3 text-center py-6 text-xs text-slate-400">Belum ada lowongan pekerjaan aktif.</div>';
+      }
+
       const leads = db.leads.filter(l => l.memberId === user.id).reverse();
       document.getElementById('memberLeadsTable').innerHTML = leads.length ? leads.map(l => {
         const comm = getLeadCommission(l);
@@ -1249,6 +1686,10 @@
           </td>
         </tr>
       `).join('') : '<tr><td colspan="3" class="py-6 text-center text-xs text-slate-400">Belum ada riwayat penarikan fee.</td></tr>';
+    }
+
+    function jobHasExternalLink(job) {
+      return !!(job && job.registerUrl && String(job.registerUrl).trim().length > 0);
     }
 
     function copyAffiliateLink(inputId = 'affiliateLinkInput') {
@@ -1342,7 +1783,7 @@ Link Pendaftaran 2: ${link2}`;
     }
 
     function switchAdminTab(tabName) {
-      ['members', 'leads', 'payouts', 'schedules'].forEach(t => {
+      ['members', 'jobs', 'leads', 'payouts', 'schedules'].forEach(t => {
         document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tabName);
         const btn = document.getElementById(`tabBtn-${t}`);
         btn.className = t === tabName
@@ -1370,14 +1811,28 @@ Link Pendaftaran 2: ${link2}`;
       const pendingMembersCount = db.users.filter(u => u.role === 'member' && u.status === 'pending').length;
       const verifiedTotal = db.leads.filter(l => l.status === 'verified').length;
       const pendingPayoutTotal = db.payouts.filter(p => p.status === 'pending').length;
+      const activeJobsTotal = db.jobs.filter(j => j.status === 'Dibuka').length;
 
       document.getElementById('adminStatPendingMembers').textContent = pendingMembersCount;
       document.getElementById('adminStatVerified').textContent = verifiedTotal;
       document.getElementById('adminStatPendingPayout').textContent = pendingPayoutTotal;
+      document.getElementById('adminStatActiveJobs').textContent = activeJobsTotal;
 
-      const members = db.users.filter(u => u.role === 'member');
-      document.getElementById('adminMembersTable').innerHTML = members.length ? members.map(m => {
+      // Urutkan mitra terbaru di paling atas (.slice().reverse()), tampil 10 orang di kontainer scroll
+      const members = db.users.filter(u => u.role === 'member').slice().reverse();
+      const countBadge = document.getElementById('adminMembersCountBadge');
+      if (countBadge) {
+        countBadge.textContent = `${members.length} Mitra (Tampil 10 / Scroll)`;
+      }
+
+      const scrollBox = document.getElementById('adminMembersScrollBox');
+      if (scrollBox) {
+        scrollBox.style.maxHeight = members.length > 10 ? '580px' : 'none';
+      }
+
+      document.getElementById('adminMembersTable').innerHTML = members.length ? members.map((m, index) => {
         const fin = getMemberFinancials(db, m.id);
+        const isNewBadge = index === 0 ? '<span class="ml-1.5 text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-100 text-sky-700">TERBARU</span>' : '';
         const statusBadge = m.status === 'approved'
           ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Disetujui</span>'
           : m.status === 'rejected'
@@ -1385,13 +1840,15 @@ Link Pendaftaran 2: ${link2}`;
           : '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Menunggu ACC</span>';
 
         return `
-          <tr>
-            <td class="py-3">
-              <p class="font-bold text-slate-900">${m.name}</p>
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3">
+              <p class="font-bold text-slate-900">
+                <span class="text-xs font-mono text-slate-400 mr-1">#${index + 1}</span>${m.name}${isNewBadge}
+              </p>
               <p class="text-xs text-slate-500">${m.phone || '-'} • ${m.email || '-'}</p>
             </td>
-            <td class="py-3 font-mono text-xs font-bold text-amber-700">${m.code}</td>
-            <td class="py-3">
+            <td class="py-3 px-3 font-mono text-xs font-bold text-amber-700">${m.code}</td>
+            <td class="py-3 px-3">
               <div class="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg font-mono text-xs font-bold text-slate-800">
                 <span id="pw-text-${m.id}" data-real="${m.password}" data-masked="false">${m.password}</span>
                 <button type="button" onclick="togglePasswordVisibility('${m.id}')" title="Sembunyikan/Tampilkan Sandi" class="text-slate-500 hover:text-slate-900">
@@ -1399,9 +1856,9 @@ Link Pendaftaran 2: ${link2}`;
                 </button>
               </div>
             </td>
-            <td class="py-3">${statusBadge}</td>
-            <td class="py-3 font-extrabold text-slate-900">${formatRupiah(fin.availableBalance)}</td>
-            <td class="py-3 text-right space-x-1.5 whitespace-nowrap">
+            <td class="py-3 px-3">${statusBadge}</td>
+            <td class="py-3 px-3 font-extrabold text-slate-900">${formatRupiah(fin.availableBalance)}</td>
+            <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
               ${m.status !== 'approved'
                 ? `<button onclick="updateMemberStatus('${m.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Setujui & Kirim WA</button>`
                 : ''}
@@ -1412,6 +1869,56 @@ Link Pendaftaran 2: ${link2}`;
           </tr>
         `;
       }).join('') : '<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Belum ada pendaftar mitra affiliate.</td></tr>';
+
+      // Render Tabel Lowongan di Admin (Terbaru di atas)
+      document.getElementById('adminJobsTable').innerHTML = db.jobs.length ? db.jobs.slice().reverse().map(j => `
+        <tr>
+          <td class="py-3">
+            <div class="flex items-center gap-2.5">
+              ${j.flyerUrl
+                ? `<img src="${j.flyerUrl}" onclick="openFlyerModal('${j.id}')" alt="Flayer" class="w-11 h-11 rounded-lg object-cover border border-slate-200 cursor-pointer shrink-0" />`
+                : '<div class="w-11 h-11 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0"><i class="fa-regular fa-image"></i></div>'}
+              <div>
+                <p class="font-bold text-slate-900">${j.title}</p>
+                <p class="text-xs text-slate-500">${j.location} • ${j.employmentType} • ${j.salary}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 text-xs">
+            <p class="font-semibold text-slate-700">Kuota: ${j.quota}</p>
+            ${j.registerUrl
+              ? `<a href="${j.registerUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline font-semibold"><i class="fa-solid fa-link mr-1"></i>Link Daftar</a>`
+              : '<span class="text-slate-400">Lamaran Internal</span>'}
+          </td>
+          <td class="py-3">
+            <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs font-bold rounded-lg border border-slate-300 px-2 py-1 bg-white">
+              <option value="Dibuka" ${j.status === 'Dibuka' ? 'selected' : ''}>Dibuka</option>
+              <option value="Ditutup" ${j.status === 'Ditutup' ? 'selected' : ''}>Ditutup</option>
+            </select>
+          </td>
+          <td class="py-3 text-right">
+            <button onclick="deleteJob('${j.id}')" class="text-rose-600 hover:text-rose-800 text-xs font-bold px-2 py-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Belum ada lowongan pekerjaan.</td></tr>';
+
+      // Render Tabel Pelamar Lowongan di Admin (Terbaru di atas)
+      document.getElementById('adminJobApplicantsTable').innerHTML = db.jobApplicants.length ? db.jobApplicants.slice().reverse().map(a => `
+        <tr>
+          <td class="py-3">
+            <p class="font-bold text-slate-900">${a.applicantName} <span class="text-[11px] font-mono text-amber-700">(${a.memberCode || 'MITRA'})</span></p>
+            <p class="text-xs text-slate-500">${a.applicantPhone} • ${a.appliedAt}</p>
+          </td>
+          <td class="py-3 text-xs font-semibold text-slate-700">${a.jobTitle}</td>
+          <td class="py-3 text-xs font-bold text-sky-700">${a.status}</td>
+          <td class="py-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="updateApplicantStatus('${a.id}', 'Diterima')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Terima</button>
+            <button onclick="updateApplicantStatus('${a.id}', 'Ditolak')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">Tolak</button>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" class="py-6 text-center text-xs text-slate-400">Belum ada pelamar lowongan kerja.</td></tr>';
 
       document.getElementById('adminLeadsTable').innerHTML = db.leads.length ? db.leads.slice().reverse().map(l => {
         const comm = getLeadCommission(l);
